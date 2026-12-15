@@ -1,0 +1,26 @@
+COLUMN TABLE "OBS_M_QUEDR" (
+  "QDRID" INTEGER GENERATED ALWAYS AS IDENTITY (START 
+WITH 1 INCREMENT BY 1) NOT NULL COMMENT 'Question ID Primary Key',
+  "QMSID" INTEGER COMMENT 'Question Master ID primary Key',
+  "TSFID" INTEGER COMMENT 'Type of Safety Tabs Primary Key Master ID',
+  "ITMNO" NVARCHAR(30) COMMENT 'Item No. (Eg- D1.01, 1.01)',
+  "ENTYP" NVARCHAR(1000) COMMENT 'English Type (Coaching/Purpose/Car/Tombstone)',
+  "FRTYP" NVARCHAR(1000) COMMENT 'French Type (Coaching/Purpose/Car/Tombstone)',
+  "COACH" NVARCHAR(5000) COMMENT 'Text English Lang Coaching Question',
+  "COCFR" NVARCHAR(5000) COMMENT 'Text French Lang Coaching Question',
+  "PURPS" NVARCHAR(5000) COMMENT 'Purpose / Coaching Intent English',
+  "PURFR" NVARCHAR(5000) COMMENT 'Purpose / Coaching Intent French',
+  "TYPID" SMALLINT COMMENT 'Information Type ID',
+  "CLMID" SMALLINT COMMENT 'Column Id',
+  "FLGRS" SMALLINT COMMENT 'Observation Response Type Flag -> Radion Button = 1, Drop Down = 2, Text Box = 3,  Rating (Star) = 4, Combo Box = 5, Multi-Combo Box = 6 (Master ID)',
+  "LNKID" SMALLINT COMMENT 'Observation Link ID (Type ID of Master Table - OBS_M_RESPO)',
+  "CRTDT" DATE COMMENT 'Created Date',
+  "CRTTM" TIME COMMENT 'Created Time',
+  "CRTBY" NVARCHAR(30) COMMENT 'Created By',
+  "CHNDT" DATE COMMENT 'Changed Date',
+  "CHNTM" TIME COMMENT 'Changed Time',
+  "CHNBY" NVARCHAR(30) COMMENT 'Changed By',
+  "ISDEL" NVARCHAR(1) COMMENT 'Is Deleted Flag',
+  "ISACT" NVARCHAR(50) COMMENT 'Is Active Inactive',
+  PRIMARY KEY ("QDRID")
+)

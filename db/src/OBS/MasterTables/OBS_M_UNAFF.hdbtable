@@ -1,0 +1,24 @@
+COLUMN TABLE "OBS_M_UNAFF" (
+  "PERSUBAREACODE" VARCHAR(10),
+  "PERSUBAREATEXT" NVARCHAR(50) COMMENT 'Personnel Subarea Text',
+  "BARGAINAGENT" NVARCHAR(20) COMMENT 'Sodales Bargaining Agent Affiliation',
+  "CREATEDBY" NVARCHAR(20) COMMENT 'Created by ID',
+  "CREATEDDATE" DATE COMMENT 'Created date',
+  "CREATEDTIME" TIME COMMENT 'Created time',
+  "CHANGEDBY" NVARCHAR(20) COMMENT 'Changed by',
+  "CHANGEDDATE" DATE COMMENT 'Changed date',
+  "CHANGEDTIME" TIME COMMENT 'Changed time',
+  "ISDEL" VARCHAR(1) COMMENT 'Is deleted',
+  "ID" BIGINT GENERATED ALWAYS AS IDENTITY (START 
+WITH 1 INCREMENT BY 1),
+  "UNIONDESC" NVARCHAR(10),
+  "BARGAINAGENT_FR" NVARCHAR(20) COMMENT 'Sodales Bargaining Agent Affiliation French',
+  "PERSUBAREATEXT_FR" NVARCHAR(100) COMMENT 'SubAreaText French',
+  "UNIONDESC_FR" NVARCHAR(50),
+  "ENTXT" NVARCHAR(500) COMMENT 'Probation Union Affiliation English',
+  "FRTXT" NVARCHAR(500) COMMENT 'Probation Union Affiliation French',
+  "UNNID" INTEGER COMMENT 'Probation Union Affiliation id',
+  "ISTEMP" SMALLINT COMMENT 'Is Temporary Employee CUPW',
+  "ORDID" SMALLINT COMMENT 'Using ID For Sorting Union Text Probation',
+  PRIMARY KEY ("ID")
+)
