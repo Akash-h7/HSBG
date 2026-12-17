@@ -1,0 +1,29 @@
+
+COLUMN TABLE "OBS_T_CRACT" (
+  "CATID" BIGINT  GENERATED ALWAYS AS IDENTITY (START 
+WITH 1 INCREMENT BY 1) COMMENT 'Corrective Action Id Primary key',
+  "OBSID" BIGINT  COMMENT 'Safety Observation Primary key',
+  "SOBID" BIGINT  COMMENT 'Type of Safety Observation ID Primary Key of table OBS_T_TOSFT (Pass 0 - for corrective active self tab)',
+  "SFTID" BIGINT  COMMENT 'Safety Response Tabs of type of safety Primary Key ID',
+  "CAAID" NVARCHAR(50) COMMENT 'Corrective Action ID (Sequence )',
+  "EMPID" NVARCHAR(50) COMMENT 'Employee ID',
+  "SITID" NVARCHAR(30) COMMENT 'Site ID',
+  "QUEID" INTEGER  COMMENT 'Item Number (Master ID)(Question ID Primary Key)',
+  "OBSDS" NVARCHAR(5000) COMMENT 'Observations (Description )',
+  "PRIOT" INTEGER  COMMENT 'Priority (Master ID)',
+  "CACAT" INTEGER  COMMENT 'CA Category (Master ID)',
+  "CRACT" NVARCHAR(5000) COMMENT 'Corrective Actions Description',
+  "DUEDT" DATE  COMMENT 'Due Date',
+  "PRRSP" NVARCHAR(50) COMMENT 'Person Responsible',
+  "STATS" INTEGER  COMMENT 'Status (Master ID)',
+  "ATTNM" NVARCHAR(5000) COMMENT 'Attachment Name',
+  "ASGTO" NVARCHAR(30) COMMENT 'Assigned To Employee ID',
+  "CRTDT" DATE  COMMENT 'Created Date',
+  "CRTTM" TIME  COMMENT 'Created Time',
+  "CRTBY" NVARCHAR(30) COMMENT 'Created By',
+  "CHNDT" DATE  COMMENT 'Changed Date',
+  "CHNTM" TIME  COMMENT 'Changed Time',
+  "CHNBY" NVARCHAR(30) COMMENT 'Changed By',
+  "ISDEL" NVARCHAR(1) COMMENT 'Is Deleted Flag',
+  PRIMARY KEY ("CATID")
+) UNLOAD PRIORITY 5 AUTO MERGE COMMENT 'Corrective Action';

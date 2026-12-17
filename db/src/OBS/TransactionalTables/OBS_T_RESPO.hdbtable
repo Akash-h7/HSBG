@@ -1,0 +1,18 @@
+
+COLUMN TABLE "OBS_T_RESPO" (
+  "RSPID" BIGINT  GENERATED ALWAYS AS IDENTITY (START 
+WITH 1 INCREMENT BY 1) NOT NULL COMMENT 'Response Tab - Response Primary Key ID',
+  "SFTID" BIGINT  COMMENT 'Safety Response Tabs of type of safety Primary Key ID',
+  "SOBID" BIGINT  COMMENT 'Type of Safety Observation ID Primary Key of table OBS_T_TOSFT',
+  "OBSID" BIGINT  COMMENT 'Safety Observation Primary key',
+  "DRVID" BIGINT  COMMENT 'Driver Observation Primary key',
+  "RESPN" INTEGER  COMMENT 'Response (Master id eg- At Risk =1, N/A =2, Yard =3, Road =4, etc)',
+  "CRTDT" DATE  COMMENT 'Created Date',
+  "CRTTM" TIME  COMMENT 'Created Time',
+  "CRTBY" NVARCHAR(30) COMMENT 'Created By',
+  "CHNDT" DATE  COMMENT 'Changed Date',
+  "CHNTM" TIME  COMMENT 'Changed Time',
+  "CHNBY" NVARCHAR(30) COMMENT 'Changed By',
+  "ISDEL" NVARCHAR(1) COMMENT 'Is Deleted Flag',
+  PRIMARY KEY ("SFTID")
+) UNLOAD PRIORITY 5 AUTO MERGE COMMENT 'Safety Questions/Response Tab (Multi-select Responses) Observation Tabs';

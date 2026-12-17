@@ -1,0 +1,21 @@
+
+COLUMN TABLE "OBS_T_NOTES1" (
+  "NOTID" BIGINT  GENERATED ALWAYS AS IDENTITY (START 
+WITH 1 INCREMENT BY 1) COMMENT 'Notes Id Primary key',
+  "OBSID" BIGINT  COMMENT 'Safety Observation Primary key',
+  "NOTBY" NVARCHAR(30) COMMENT 'Notes Created By',
+  "NOTDT" DATE  COMMENT 'Notes Created Date',
+  "NOTTM" TIME  COMMENT 'Notes Created Time',
+  "CATGY" INTEGER  COMMENT 'Category (Master ID)',
+  "NOTES" NVARCHAR(5000) COMMENT 'Notes Description',
+  "PRVCY" INTEGER  COMMENT 'Privacy Setting (Master ID)',
+  "ATTNM" NVARCHAR(5000) COMMENT 'Attachment Name',
+  "CRTDT" DATE  COMMENT 'Created Date',
+  "CRTTM" TIME  COMMENT 'Created Time',
+  "CRTBY" NVARCHAR(30) COMMENT 'Created By',
+  "CHNDT" DATE  COMMENT 'Changed Date',
+  "CHNTM" TIME  COMMENT 'Changed Time',
+  "CHNBY" NVARCHAR(30) COMMENT 'Changed By',
+  "ISDEL" NVARCHAR(1) COMMENT 'Is Deleted Flag',
+  PRIMARY KEY ("NOTID")
+) UNLOAD PRIORITY 5 AUTO MERGE COMMENT 'Observation Notes/Attachment';

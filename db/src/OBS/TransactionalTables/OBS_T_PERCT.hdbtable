@@ -1,0 +1,29 @@
+COLUMN TABLE "OBS_T_PERCT" (
+  "PERID" BIGINT  GENERATED ALWAYS AS IDENTITY (START 
+WITH 1 INCREMENT BY 1) NOT NULL COMMENT 'Calculated Percentage Observation Primary Key',
+  "OBSID" BIGINT  COMMENT 'Observation Primary key',
+  "ITYPE" INTEGER  COMMENT 'Intake Type Safety Observation Intake =1 / Driver Safety Intake=2 (Master Id)',
+  "TITEM" INTEGER  COMMENT 'Total Item List Without No. of N/A',
+  "CSAFE" DECIMAL(10, 2)  COMMENT 'Calculation : Number of Safe',
+  "CRISK" DECIMAL(10, 2)  COMMENT 'Calculation :HSBG/db/src/OBS/TransactionalTables/OBS_T_PERCT.hdbtable Number of Risk',
+  "CLTNA" DECIMAL(10, 2)  COMMENT 'Calculation : Number of N/A',
+  "CPASS" DECIMAL(10, 2)  COMMENT 'Calculation : Number of Pass (Percentage/Number i.e Percent score is above 90%)',
+  "CFAIL" DECIMAL(10, 2)  COMMENT 'Calculation : Number of Pass (Percentage/Number i.e Percent score is below 90% or at least one Critical question is marked as At risk)',
+  "SCORE" DECIMAL(10, 2)  COMMENT 'Calculation : Percent Score of the observation',
+  "CRTFL" INTEGER  COMMENT 'Calculated : Critical Failure (Master id )',
+  "PRSAF" DECIMAL(10, 2)  COMMENT 'Percentage of Questions Marked as Safe /Pass',
+  "PRFAL" DECIMAL(10, 2)  COMMENT 'Percentage of Questions Marked as At risk/Fail/Minor Defect/Major Defect',
+  "PRTNA" DECIMAL(10, 2)  COMMENT 'Percentage of Questions Marked as N/A.',
+  "DAYOP" DECIMAL(10, 2)  COMMENT 'Total number of days the observation has been 
+open for',
+  "TOTCA" DECIMAL(10, 2)  COMMENT 'Total Number of Corrective Actions',
+  "CRTDT" DATE  COMMENT 'Created Date',
+  "CRTTM" TIME  COMMENT 'Created Time',
+  "CRTBY" NVARCHAR(30) COMMENT 'Created By',
+  "CHNDT" DATE  COMMENT 'Changed Date',
+  "CHNTM" TIME  COMMENT 'Changed Time',
+  "CHNBY" NVARCHAR(30) COMMENT 'Changed By',
+  "ISDEL" NVARCHAR(1) COMMENT 'Is Deleted Flag',
+  PRIMARY KEY ("PERID")
+) UNLOAD PRIORITY 5 AUTO MERGE COMMENT 'Observation Calculation Percentage (Metrics Table)';
+

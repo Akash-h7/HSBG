@@ -1,0 +1,195 @@
+PROCEDURE "OBS_prCreateUpdateSafetyDriverObservationIntake"(
+IN      OBSID           BIGINT,                 -- Observation Safety/Driver Primary key
+    IN      ITYPE           INTEGER,                -- Intake Type Safety Observation Intake =1 / Driver Safety Intake=2 (Master Id)
+    IN      OBSNO           NVARCHAR(30),           -- Observation Sequence Number / Log (Sequence)
+    IN      EVNDT           DATE,                   -- Event Date / Reporting Date
+    IN      EVNTM           TIME,                   -- Event Time / Reporting Time
+    IN      RCRDT           DATE,                   -- Event Date / Reporting Date (System Date UI)
+    IN      RCRTM           TIME,                   -- Event Time / Reporting Time (System Time UI)
+    IN      EMPID           NVARCHAR(30),           -- Employee ID
+    IN      EMPPS           NVARCHAR(50),           -- Employee Position Code
+    IN      EPSEN           NVARCHAR(100),          -- Employee Position English
+    IN      EPSFR           NVARCHAR(100),          -- Employee Position French
+    IN      PSCAL           NVARCHAR(250),          -- Payscale
+    IN      PSTDT           DATE,                   -- Position Start Date
+    IN      REGIN           NVARCHAR(100),          -- Region
+    IN      UNITX           NVARCHAR(100),          -- Unit
+    IN      ORGUN           NVARCHAR(50),           -- Org Unit Code
+    IN      ORGEN           NVARCHAR(100),          -- Org Unit English
+    IN      ORGFR           NVARCHAR(100),          -- Org Unit French
+    IN      CSTCN           NVARCHAR(50),           -- Cost Centre Code
+    IN      CSTEN           NVARCHAR(100),          -- Cost Centre English
+    IN      CSTFR           NVARCHAR(100),          -- Cost Centre French
+    IN      WKLOC           NVARCHAR(500),          -- Work Location
+    IN      PRSUB           NVARCHAR(50),           -- Personnel Sub Area
+    IN      STEID           NVARCHAR(30),           -- Site ID (Hierarchy Integration)
+    IN      SUPID           NVARCHAR(30),           -- Direct Supervisor ID
+    IN      MGRID           NVARCHAR(50),           -- Team Lead ID
+    IN      GMEMPID         NVARCHAR(50),           -- General Manager
+    IN      VPEMPID         NVARCHAR(50),           -- Vice President ID
+    IN      SVPEMPID        NVARCHAR(50),           -- Senior Vice President ID
+    IN      MGRPERSONNELID  NVARCHAR(50),           -- Manager ID
+    IN      SUPERITENDEEID  NVARCHAR(50),           -- Superintendent ID
+    IN      DIRECTOR        NVARCHAR(50),           -- Director ID
+    IN      HIREDATE        DATE,                   -- Hire Date
+    IN      PROBS           SMALLINT,               -- Is this a follow up to a previous observation? (RB Yes - 0 No - 1)
+    IN      LNKID           BIGINT,                 -- Linked Safety Observation Number ID
+    IN      RISKP           SMALLINT,               -- Has this At Risk been identified previously? (RB Yes - 0 No - 1)
+    IN      PRDTL           NVARCHAR(5000),         -- Provide Details (include any reference documents and number)
+    IN      DSCRM           NVARCHAR(5000),         -- Describe corrective measure(s) implemented to mitigate the previous At Risk Observation
+    IN      SITID           NVARCHAR(12),           -- Site ID
+    IN      LJHID           BIGINT,                 -- LJHSC Committee Number id
+    IN      STRET           NVARCHAR(500),          -- Site Location Street
+    IN      WCITY           NVARCHAR(500),          -- Site Location City
+    IN      STPRV           NVARCHAR(100),          -- Site Location Province
+    IN      WPSCD           NVARCHAR(500),          -- Site Location Postal Code
+    IN      EXFST           BIGINT,                 -- External Facilities Site - Drop Down Value
+    IN      INFST           BIGINT,                 -- Internal Facilities Site - Drop Down Value
+    IN      PRPNT           BIGINT,                 -- Processing Plant / Network Transportation - Drop Down Value
+    IN      RTOFC           BIGINT,                 -- Retail Office Site - Drop Down Value
+    IN      LCWRA           NVARCHAR(5000),         -- Location or Workplace Area,
+    IN      FLTVH           SMALLINT,               -- Is this a corporate fleet vehicle? (RB Yes - 0 No - 1)
+    IN      NCPCV           SMALLINT,               -- Did this involve a Non-CPC Vehicle? (RB Yes - 0 No - 1)
+    IN      DESFB           NVARCHAR(5000),         -- Describe the concern coaching provided employee feedback and any escalation required.
+    IN      TMOBS           INTEGER,                -- How much time did the observation take you? (Master id)
+    IN      PRTOB           SMALLINT,               -- Was this observation part of the Road to 100 Focus?(RB Yes - 0 No - 1)
+    IN      PRTSP           INTEGER,                -- Please specify (Master id)
+    IN      BEHAV           SMALLINT,               -- Were any At-Risk behaviours or conditions observed? (RB Yes - 0 No - 1)
+    IN      RSKDS           NVARCHAR(5000),         -- Describe the At-Risk behaviour(s).
+    IN      RCRSK           INTEGER,                -- Identify the root cause of the At-Risk behaviours (Master ID)
+    IN      ISSUE           SMALLINT,               -- Was the issue corrected immediately? (RB Yes - 0 No - 1)
+    IN      ISNCR           NVARCHAR(5000),         -- Why was the issue not corrected?
+    IN      FLREQ           SMALLINT,               -- Is a follow-up observation required? (RB Yes - 0 No - 1)
+    IN      ISLOG           SMALLINT,               -- Is the Observation Logged ? (RB Yes - 0 No - 1)
+    IN      TRGDT           DATE,                   -- Target Follow-up Date
+    IN      BHREG           NVARCHAR(5000),         -- What safe behaviours should be recognized? (i.e. Correct PPE usage Safe Lifting Practices Safe Driving Behaviour Strong Situational Awareness)
+    IN      GEORG           NVARCHAR(250),          -- Geographical Region (the region of the employee observed)
+    IN      OBSTS           INTEGER,                -- Observation Status(Master ID)
+    IN      ISDRF           NVARCHAR(1),            -- Is Saved as Draft (Yes = 1  No = 0)
+    IN      DRFNO           NVARCHAR(30),           -- Draft No Sequence generated.
+    IN      ISSBM           NVARCHAR(1),            -- Is Submiteed (Yes = 1  No = 0)
+    OUT     OOBSID          BIGINT                  -- Observation Safety Primary key  
+ )
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA <default_schema_name>
+   --READS SQL DATA 
+   AS
+BEGIN
+   /*************************************
+       Write your procedure logic
+   *************************************/
+
+DECLARE COLUMN_ID INTEGER;
+   DECLARE QU NVARCHAR(150); 
+   DECLARE SEQ NVARCHAR(100);
+    
+    DECLARE I_SBMDT DATE;                -- Submitted Date 
+    DECLARE I_SBMTB NVARCHAR(30);        -- Submitted By 
+    DECLARE I_DRFDT DATE;                -- Draft Date 
+    DECLARE I_DRFBY NVARCHAR(30);        -- Draft By 
+    
+    IF :OBSID = 0 THEN 
+   
+        INSERT INTO  "OBS_T_OBSTS" (
+            ITYPE, OBSNO, EVNDT, EVNTM, ETRBY, RCRDT, RCRTM, EMPID, EMPPS, EPSEN, EPSFR, PSCAL, PSTDT, REGIN,
+            UNITX, ORGUN, ORGEN, ORGFR, CSTCN, CSTEN, CSTFR, WKLOC, PRSUB, STEID, SUPID, MGRID,
+            GMEMPID, VPEMPID, SVPEMPID, MGRPERSONNELID, SUPERITENDEEID, DIRECTOR, HIREDATE,
+            PROBS, LNKID, RISKP, PRDTL, DSCRM, SITID, LJHID, STRET, WCITY, STPRV,
+            WPSCD, EXFST, INFST, PRPNT, RTOFC, LCWRA, FLTVH, NCPCV, DESFB, TMOBS, PRTOB, PRTSP,
+            BEHAV, RSKDS, RCRSK, ISSUE, ISNCR, FLREQ, ISLOG, TRGDT, BHREG, GEORG, OBSTS,
+            -- IS DRAFT
+            ISDRF,
+            DRFNO,
+            DRFBY, 
+            DRFDT,
+
+            -- IS SUBMITTED
+            ISSBM, 
+            SBMTB, 
+            SBMTD,
+            
+            CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
+        )
+        VALUES (
+            ITYPE, OBSNO, EVNDT, EVNTM, SESSION_USER, RCRDT, RCRTM, EMPID, EMPPS, EPSEN, EPSFR, PSCAL, PSTDT, REGIN,
+            UNITX, ORGUN, ORGEN, ORGFR, CSTCN, CSTEN, CSTFR, WKLOC, PRSUB, STEID, SUPID, MGRID,
+            GMEMPID, VPEMPID, SVPEMPID, MGRPERSONNELID, SUPERITENDEEID, DIRECTOR, HIREDATE,
+            PROBS, LNKID, RISKP, PRDTL, DSCRM, SITID, LJHID, STRET, WCITY, STPRV,
+            WPSCD, EXFST, INFST, PRPNT, RTOFC, LCWRA, FLTVH, NCPCV, DESFB, TMOBS, PRTOB, PRTSP,
+            BEHAV, RSKDS, RCRSK, ISSUE, ISNCR, FLREQ, ISLOG, TRGDT, BHREG, GEORG, OBSTS,
+            
+            -- Note :  - If input(ISDRF) is 1 (Draft), submitted(ISSBM) becomes 0.
+            -- Note :  - If input(ISDRF) is 0 (Submitted), submitted(ISSBM) becomes 1.  similarly for input submitted
+            CASE WHEN :ISDRF = '1' THEN '1' ELSE '0' END,             --(ISDRF) IF its Saved as Draft (Yes = 1 No = 0) then insert 1 as Yes else 0 as No  
+            :DRFNO,                                                   --(DRFNO) Either it will be generated / Null
+            CASE WHEN :ISDRF = '1' THEN SESSION_USER ELSE NULL END ,  --(DRFBY) IF its Saved as Draft (Yes = 1 No = 0) then insert Session_user  else null
+            CASE WHEN :ISDRF = '1' THEN :RCRDT ELSE NULL END ,        --(DRFDT) IF its Saved as Draft (Yes = 1 No = 0) then insert current date for draft  else null
+            
+            -- Note :  - If input(ISSBM) is 1 (submitted), Draft(ISDRF) becomes 0.
+            -- Note :  - If input(ISSBM) is 0 (Draft), Draft(ISDRF) becomes 1.  
+            CASE WHEN :ISSBM = '1' THEN '1' ELSE '0' END,                 -- (ISSBM) IF its Submitted (Yes = 1 No = 0) then insert 1 as Yes else 0 as No
+            CASE WHEN :ISSBM = '1' THEN SESSION_USER ELSE NULL END ,      -- (SBMTB) IF its Submitted (Yes = 1 No = 0) then insert Session_user  else null
+            CASE WHEN :ISSBM = '1' THEN :RCRDT ELSE NULL END ,            -- (SBMTD) IF its Submitted (Yes = 1 No = 0) then insert current date for draft  else null
+
+            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+        );
+            
+        SELECT '"_SYS_SEQUENCE_'|| COLUMN_ID||'_#0_#"' INTO SEQ FROM TABLE_COLUMNS WHERE (TABLE_NAME='OBS_T_OBSTS') AND COLUMN_NAME='OBSID';
+       QU :='select '||SEQ||'.CURRVAL from DUMMY';
+       
+       EXECUTE IMMEDIATE QU INTO OOBSID;
+         
+        --EXECUTE IMMEDIATE QU INTO OOBSID;
+         
+    ELSE 
+        -- Select Draft and submit date 
+        SELECT DISTINCT SBMTD, SBMTB, DRFDT, DRFBY 
+            INTO I_SBMDT, I_SBMTB, I_DRFDT, I_DRFBY
+        FROM "OBS_T_OBSTS" WHERE OBSID=:OBSID AND ISDEL='0';
+    
+        UPDATE "OBS_T_OBSTS" SET
+        EVNDT=:EVNDT, EVNTM=:EVNTM, ETRBY=SESSION_USER, RCRDT=:RCRDT, RCRTM=:RCRTM, EMPID=:EMPID, EMPPS=:EMPPS, EPSEN=:EPSEN, EPSFR=:EPSFR, PSCAL=:PSCAL, PSTDT=:PSTDT,
+        REGIN=:REGIN, UNITX=:UNITX, ORGUN=:ORGUN, ORGEN=:ORGEN, ORGFR=:ORGFR, CSTCN=:CSTCN, CSTEN=:CSTEN, CSTFR=:CSTFR, WKLOC=:WKLOC, PRSUB=:PRSUB, STEID=:STEID,
+        SUPID=:SUPID, MGRID=:MGRID, GMEMPID=:GMEMPID, VPEMPID=:VPEMPID, SVPEMPID=:SVPEMPID, MGRPERSONNELID=:MGRPERSONNELID, SUPERITENDEEID=:SUPERITENDEEID, 
+        DIRECTOR=:DIRECTOR, HIREDATE=:HIREDATE, PROBS=:PROBS, LNKID=:LNKID, RISKP=:RISKP, PRDTL=:PRDTL, DSCRM=:DSCRM, SITID=:SITID,
+        LJHID=:LJHID, STRET=:STRET, WCITY=:WCITY, 
+        STPRV=:STPRV, WPSCD=:WPSCD, EXFST=:EXFST, INFST=:INFST, PRPNT=:PRPNT, RTOFC=:RTOFC, LCWRA=:LCWRA, FLTVH=:FLTVH,
+        NCPCV=:NCPCV, DESFB=:DESFB, TMOBS=:TMOBS, PRTOB=:PRTOB, PRTSP=:PRTSP,
+        BEHAV=:BEHAV, RSKDS=:RSKDS, RCRSK=:RCRSK, ISSUE=:ISSUE, ISNCR=:ISNCR, FLREQ=:FLREQ, ISLOG=:ISLOG, TRGDT=:TRGDT,
+        BHREG=:BHREG, GEORG=:GEORG, OBSTS=:OBSTS,
+        
+        -- isdraft if received 1 means its been again saved as draft and submited will be passed as 0
+        ISDRF= CASE WHEN :ISDRF = '1' THEN '1' ELSE '0' END,                      -- Is draft flag
+        DRFDT= CASE WHEN :ISDRF = '1' THEN :RCRDT ELSE I_DRFDT END,             -- Draft date
+        DRFBY= CASE WHEN :ISDRF = '1' THEN SESSION_USER ELSE I_DRFBY END,       -- Is draft By
+        
+        -- if ISSBM= 1 then update the submitted by and date otherwise set them null (its been saved as draft)
+        ISSBM= CASE WHEN :ISSBM = '1' THEN '1' ELSE '0' END,                  -- (ISSBM) IF its Submitted (Yes = 1 No = 0) then insert 1 as Yes else 0 as No
+        SBMTD= CASE WHEN :ISSBM = '1' THEN :RCRDT ELSE I_SBMDT END,           -- Submitted Date
+        SBMTB= CASE WHEN :ISSBM = '1' THEN SESSION_USER ELSE I_SBMTB END,     -- Submitted By
+        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_USER  
+        WHERE OBSID=:OBSID AND ISDEL='0';
+
+        OOBSID:=:OBSID;
+    END IF;
+    
+    -- IF Its first time submit/draft then save the details of the recording
+    IF  :ISSBM = '1' THEN
+    
+        -- First Time Submitted Date and Submitted By
+        UPDATE "OBS_T_OBSTS" SET  OCRDT=:RCRDT, FSBDT=:RCRDT, FSBBY = SESSION_USER
+        WHERE OBSID=:OOBSID AND ISDEL='0' AND FSBDT IS NULL;
+    
+    ELSEIF  :ISDRF = '1' THEN
+    
+         -- First Time Draft Date and Draft By
+        UPDATE "OBS_T_OBSTS" SET FDRDT=:RCRDT, FDRBY = SESSION_USER
+        WHERE OBSID=:OOBSID AND ISDEL='0' AND FDRDT IS NULL;
+    
+    END IF;
+
+END
+
+
+

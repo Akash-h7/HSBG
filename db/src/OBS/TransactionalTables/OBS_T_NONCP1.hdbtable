@@ -1,0 +1,25 @@
+COLUMN TABLE "OBS_T_NONCP1" (
+  "NONID" BIGINT  GENERATED ALWAYS AS IDENTITY (START 
+WITH 1 INCREMENT BY 1) COMMENT 'Non-CPC Primary key',
+  "OBSID" BIGINT  COMMENT 'Observation ID PK',
+  "VHCDS" INTEGER  COMMENT 'Description of Vehicle (Master id)',
+  "LICPL" NVARCHAR(500) COMMENT 'Licence Plate',
+  "VHCOW" NVARCHAR(500) COMMENT 'Vehicle Company / Owner Name',
+  "DRVIC" NVARCHAR(500) COMMENT 'Driver Insurance Provider and Policy Number',
+  "VHCOR" INTEGER  COMMENT 'Vehicle Ownership (Master Id)',
+  "PRVRG" INTEGER  COMMENT 'Province of Registration (Master Id)',
+  "DRVNM" NVARCHAR(500) COMMENT 'Name of Vehicle Driver',
+  "VHYMM" NVARCHAR(500) COMMENT 'Vehicle Year / Make / Model',
+  "DRVLC" NVARCHAR(500) COMMENT 'Vehicle Driver Licence',
+  "VHCLR" NVARCHAR(500) COMMENT 'Vehicle Colour',
+  "DRVAD" NVARCHAR(500) COMMENT 'Driver Address',
+  "DRCNT" NVARCHAR(250) COMMENT 'Driver Contact',
+  "CRTDT" DATE  COMMENT 'Created Date',
+  "CRTTM" TIME  COMMENT 'Created Time',
+  "CRTBY" NVARCHAR(30) COMMENT 'Created By',
+  "CHNDT" DATE  COMMENT 'Changed Date',
+  "CHNTM" TIME  COMMENT 'Changed Time',
+  "CHNBY" NVARCHAR(30) COMMENT 'Changed By',
+  "ISDEL" NVARCHAR(1) COMMENT 'Is Deleted Flag',
+  PRIMARY KEY ("NONID")
+) UNLOAD PRIORITY 5 AUTO MERGE COMMENT 'Motor Vehicle Collision Reporting - Non-CPC Owned';

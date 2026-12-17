@@ -1,0 +1,15 @@
+COLUMN TABLE "OBS_T_TOSFT1" (
+  "SOBID" BIGINT  GENERATED ALWAYS AS IDENTITY (START 
+WITH 1 INCREMENT BY 1) COMMENT 'Type of Safety Observation ID Primary Key',
+  "OBSID" BIGINT  COMMENT 'Safety Observation Primary key',
+  "DRVID" BIGINT  COMMENT 'Driver Observation Primary key',
+  "TSFID" INTEGER  COMMENT 'Type of Safety Observation (Master ID) of OBS_M_TYPSF',
+  "CRTDT" DATE  COMMENT 'Created Date',
+  "CRTTM" TIME  COMMENT 'Created Time',
+  "CRTBY" NVARCHAR(30) COMMENT 'Created By',
+  "CHNDT" DATE  COMMENT 'Changed Date',
+  "CHNTM" TIME  COMMENT 'Changed Time',
+  "CHNBY" NVARCHAR(30) COMMENT 'Changed By',
+  "ISDEL" NVARCHAR(1) COMMENT 'Is Deleted Flag',
+  PRIMARY KEY ("SOBID")
+) UNLOAD PRIORITY 5 AUTO MERGE COMMENT 'Type of Safety Observation';
