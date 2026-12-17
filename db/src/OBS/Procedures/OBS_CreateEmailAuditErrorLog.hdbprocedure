@@ -1,0 +1,36 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade											                                           */
+/* Date      					: 02/12/2026												                                       */
+/* Application Name				: Observation                                                                           */
+/* Procedure Name 				: OBS_CreateEmailAuditErrorLog.hdbprocedure			                                               */
+/************************************************************************************************************************************/
+PROCEDURE "OBS_CreateEmailAuditErrorLog"(
+  IN  EMLTO NVARCHAR(5000),      -- Email To 
+  IN  EMLCC NVARCHAR(5000),      -- CC
+  IN  SBJCT NVARCHAR(5000),      -- Email Subject
+  IN  EBODY CLOB,                -- Email Body
+  IN  ERTXT NVARCHAR(5000),      -- Error Text
+  IN  SRVCE NVARCHAR(50),        -- Service Name
+  IN  ISERR NVARCHAR(3),         -- Is Error Yes/No
+  IN  VIEWN NVARCHAR(50),        -- View Name
+  IN  APPLN NVARCHAR(50),        -- Application Name
+  IN  OBSID BIGINT,              -- Observation Primary key 
+  IN  PYLOD CLOB,                -- Payload
+  IN  SNTML SMALLINT             -- Mail Sent (YES =1 /NO = 0)
+    
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA HSBG
+--   READS SQL DATA
+   AS
+BEGIN
+   /*************************************
+       Write your procedure logic 
+   *************************************/
+   
+    INSERT INTO "OBS_T_EMLOG"(EMLTO,EMLCC,SBJCT,EBODY,ERTXT,SRVCE,ISERR,VIEWN,APPLN,OBSID,PYLOD,SNTML,CRTDT,CRTTM,CRTBY,ISDEL)
+    VALUES (EMLTO,EMLCC,SBJCT,EBODY,ERTXT,SRVCE,ISERR,VIEWN,APPLN,OBSID,PYLOD,SNTML,CURRENT_DATE,CURRENT_TIME,SESSION_USER,'0');
+    
+   
+END    
