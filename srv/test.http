@@ -1,0 +1,8 @@
+// POST service for incident module
+###
+POST http://localhost:4004/odata/v4/test-portal-am/TestSrv
+
+Content-Type: application/json
+{
+  "D4OXYPALUYAIDNSP": "{\"SECTN\":"testetstetste",\"SECFR\":"edkfasfkahbkdlbhiksad"}"
+}

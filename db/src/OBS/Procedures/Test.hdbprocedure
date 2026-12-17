@@ -1,0 +1,27 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade											                                           */
+/* Date      					: 02/12/2026												                                       */
+/* Application Name				: Observation                                                                           */
+/* Procedure Name 				: OBS_CreateEmailAuditErrorLog.hdbprocedure			                                               */
+/************************************************************************************************************************************/
+PROCEDURE "Test"(
+  IN  SECTN NVARCHAR(5000),      -- Email To 
+  IN  SECFR NVARCHAR(5000)--,      -- C
+ -- IN ISDEL VARCHAR(1)
+    
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA HSBG
+--   READS SQL DATA
+   AS
+BEGIN
+   /*************************************
+       Write your procedure logic 
+   *************************************/
+   
+    INSERT INTO "OBS_T_ADMLG"(SECTN,SECFR,ISDEL)
+    VALUES (SECTN,SECFR,'0');
+    
+   
+END    
