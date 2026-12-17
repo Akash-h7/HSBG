@@ -1,0 +1,59 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 04/12/2026												                                       */
+/* Application Name				: Notes tab                                                                               */
+/* Procedure Name 				: OBS_prCreateUpdateNotesObservation.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+ 
+PROCEDURE "OBS_prCreateUpdateNotesObservation" (
+    IN     NOTID     BIGINT,           -- Notes Id Primary key
+    IN     OBSID     BIGINT,           -- Safety Observation Primary key
+    IN     NOTDT     DATE,             -- Notes Created Date
+    IN     NOTTM     TIME,             -- Notes Created Time
+    IN     CATGY     INTEGER,          -- Category (Master ID)
+    IN     NOTES     NVARCHAR(5000),   -- Notes Description
+    IN     PRVCY     INTEGER,          -- Privacy Setting (Master ID)
+    OUT    ONOTID    BIGINT            -- Out Notes Id Primary key
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+--   DEFAULT SCHEMA "HSBG"
+--   READS SQL DATA 
+   AS
+BEGIN
+    
+    DECLARE COLUMN_ID INTEGER;
+	DECLARE QU NVARCHAR(150);
+    DECLARE SEQ NVARCHAR(100);
+
+   IF :NOTID = 0 THEN
+   
+       -- Insert into Notes table
+       INSERT INTO "OBS_T_NOTES" (
+            OBSID, NOTBY, NOTDT, NOTTM, CATGY, NOTES, PRVCY,
+            CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
+        ) VALUES (
+            OBSID, SESSION_USER, NOTDT, NOTTM, CATGY, NOTES, PRVCY,
+            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+        );
+        
+        SELECT '"_SYS_SEQUENCE_'|| COLUMN_ID||'_#0_#"' INTO SEQ FROM TABLE_COLUMNS WHERE
+        (TABLE_NAME='OBS_T_NOTES') AND COLUMN_NAME='NOTID';
+        QU :='select '||SEQ||'.CURRVAL from DUMMY';
+        
+        EXECUTE IMMEDIATE QU INTO ONOTID;
+        
+    ELSE
+        
+        -- Update Notes
+        UPDATE "OBS_T_NOTES" SET 
+        OBSID=:OBSID, NOTBY=SESSION_USER, NOTDT=:NOTDT, NOTTM=:NOTTM, CATGY=:CATGY,
+        NOTES=:NOTES, PRVCY=:PRVCY,
+        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_USER
+        WHERE NOTID=:NOTID AND ISDEL='0';
+        
+        ONOTID:=:NOTID;
+
+    END IF;
+   
+END

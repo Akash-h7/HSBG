@@ -1,8 +1,7 @@
-// POST service for incident module
 ###
-POST http://localhost:4004/odata/v4/test-portal-am/TestSrv
-
+POST http://localhost:4004/odata/v4/safety-obs-intake-services/TestSrv
 Content-Type: application/json
+
 {
-  "D4OXYPALUYAIDNSP": "{\"SECTN\":"testetstetste",\"SECFR\":"edkfasfkahbkdlbhiksad"}"
+    "D4OXYPALUYAIDNSP": "{\"Incident\":{\"SECTN\":\"1001\",\"SECFR\":\"0\"}}"
 }

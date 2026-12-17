@@ -1,0 +1,26 @@
+
+PROCEDURE "OBS_prCreateAuditLog" ( 
+    IN	OBSID	BIGINT,			    --	Safety Observation Primary Key ID
+    IN  ITYPE   INTEGER,            -- Intake Type Safety Observation Intake =1 / Driver Safety Intake=2 (Master Id)
+	IN	PYLOD	CLOB,				--	Payload
+	IN	APTYP	NVARCHAR(100),		--	Application Type
+	IN	ACTIN	NVARCHAR(100),		--	Action Type
+	IN	SRVNM	NVARCHAR(200)		--	Service Name
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA <default_schema_name>
+   --READS SQL DATA 
+   AS
+BEGIN
+   /*************************************
+       Write your procedure logic 
+   *************************************/
+   
+    INSERT INTO "OBS_T_ADTLG" (
+        OBSID, ITYPE, PYLOD, APTYP, ACTIN, SRVNM, CRTDT, CRTTM, CRTBY, ISDEL
+    ) VALUES ( 
+        OBSID, ITYPE, PYLOD, APTYP, ACTIN, SRVNM, CURRENT_DATE, CURRENT_TIME, SESSION_USER, '0'
+    );
+    
+END

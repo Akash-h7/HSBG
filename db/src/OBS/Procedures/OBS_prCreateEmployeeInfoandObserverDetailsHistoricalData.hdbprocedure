@@ -1,0 +1,61 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 03/12/2026												                                       */
+/* Application Name				: Observation Intake - observer Details/ Employee Information (History)                                                                              */
+/* Procedure Name 				: OBS_prCreateEmployeeInfoandObserverDetailsHistoricalData.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+ 
+PROCEDURE "OBS_prCreateEmployeeInfoandObserverDetailsHistoricalData" (
+    IN   OBSID           BIGINT,             -- Observation Safety Primary key
+    IN   EMPID           NVARCHAR(30),       -- Employee ID
+    IN   EMPPS           NVARCHAR(50),       -- Employee Position Code
+    IN   EPSEN           NVARCHAR(100),      -- Employee Position English
+    IN   EPSFR           NVARCHAR(100),      -- Employee Position French
+    IN   PSCAL           NVARCHAR(250),      -- Payscale
+    IN   PSTDT           DATE,               -- Position Start Date
+    IN   REGIN           NVARCHAR(100),      -- Region
+    IN   UNITX           NVARCHAR(100),      -- Unit
+    IN   ORGUN           NVARCHAR(50),       -- Org Unit Code
+    IN   ORGEN           NVARCHAR(100),      -- Org Unit English
+    IN   ORGFR           NVARCHAR(100),      -- Org Unit French
+    IN   CSTCN           NVARCHAR(50),       -- Cost Centre Code
+    IN   CSTEN           NVARCHAR(100),      -- Cost Centre English
+    IN   CSTFR           NVARCHAR(100),      -- Cost Centre French
+    IN   WKLOC           NVARCHAR(500),      -- Work Location
+    IN   PRSUB           NVARCHAR(50),       -- Personnel Sub Area
+    IN   STEID           NVARCHAR(30),       -- Site ID (Hierarchy Integration)
+    IN   SUPID           NVARCHAR(30),       -- Direct Supervisor ID
+    IN   MGRID           NVARCHAR(50),       -- Team Lead ID
+    IN   GMEMPID         NVARCHAR(50),       -- General Manager
+    IN   VPEMPID         NVARCHAR(50),       -- Vice President ID
+    IN   SVPEMPID        NVARCHAR(50),       -- Senior Vice President ID
+    IN   MGRPERSONNELID  NVARCHAR(50),       -- Manager ID
+    IN   SUPERITENDEEID  NVARCHAR(50),       -- Superintendent ID
+    IN   HIREDATE        DATE,               -- Hire Date
+    IN   DIRECTOR        NVARCHAR(50),       -- Director ID
+    IN   HTYPE           NVARCHAR(2),        -- Type of Information - Employee Information = 0 / Observer Details = -1
+    IN   TYPNM           NVARCHAR(30)        -- Type of Information - Employee Information (EMP_INFO) / Observer Details = (OBS_DETAILS)
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+--   DEFAULT SCHEMA "HSBG"
+--   READS SQL DATA 
+   AS
+BEGIN
+
+       -- Insert into Observer Details.employee Information (EveryTime new Entry Will be recorded)
+       INSERT INTO "OBS_T_HSEMP" (
+            OBSID, DIRECTOR, EMPID, EMPPS, EPSEN, EPSFR, PSCAL, PSTDT,
+            REGIN, UNITX, ORGUN, ORGEN, ORGFR,
+            CSTCN, CSTEN, CSTFR, WKLOC, PRSUB, STEID, SUPID,
+            MGRID, GMEMPID, VPEMPID, SVPEMPID, MGRPERSONNELID, SUPERITENDEEID, HIREDATE, HTYPE, TYPNM, 
+            CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
+        ) VALUES (
+            OBSID, DIRECTOR, EMPID, EMPPS, EPSEN, EPSFR, PSCAL, PSTDT,
+            REGIN, UNITX, ORGUN, ORGEN, ORGFR,
+            CSTCN, CSTEN, CSTFR, WKLOC, PRSUB, STEID, SUPID,
+            MGRID, GMEMPID, VPEMPID, SVPEMPID, MGRPERSONNELID, SUPERITENDEEID, HIREDATE, HTYPE, TYPNM,
+            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+        );
+        
+END

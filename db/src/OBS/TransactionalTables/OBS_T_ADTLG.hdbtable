@@ -1,0 +1,19 @@
+COLUMN TABLE "OBS_T_ADTLG" (
+  "ADTID" BIGINT GENERATED ALWAYS AS IDENTITY (START 
+WITH 1 INCREMENT BY 1) COMMENT 'Primary Key Audit Log',
+  "OBSID" BIGINT COMMENT 'Observation ID PK',
+  "ITYPE" INTEGER COMMENT 'Intake Type Safety Observation Intake =1 / Driver Safety Intake=2 (Master Id)',
+  "PYLOD" CLOB MEMORY THRESHOLD 1000 COMMENT 'Payload',
+  "APTYP" NVARCHAR(250) COMMENT 'Application Type',
+  "ACTIN" NVARCHAR(500) COMMENT 'Action Type',
+  "SRVNM" NVARCHAR(200) COMMENT 'Service Name',
+  "VWTYP" NVARCHAR(250) COMMENT 'View Type / Role',
+  "CRTDT" DATE COMMENT 'Created Date',
+  "CRTTM" TIME COMMENT 'Created Time',
+  "CRTBY" NVARCHAR(30) COMMENT 'Created By',
+  "CHNDT" DATE COMMENT 'Changed Date',
+  "CHNTM" TIME COMMENT 'Changed Time',
+  "CHNBY" NVARCHAR(30) COMMENT 'Changed By',
+  "ISDEL" NVARCHAR(1) COMMENT 'Is Deleted Flag',
+  PRIMARY KEY ("ADTID")
+)

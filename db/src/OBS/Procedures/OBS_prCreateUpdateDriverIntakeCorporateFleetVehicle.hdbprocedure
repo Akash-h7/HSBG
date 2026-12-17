@@ -1,0 +1,57 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 08/12/2026												                                       */
+/* Application Name				: Driver Observation Intake - Corporate Fleet vehicle                                                                               */
+/* Procedure Name 				: OBS_prCreateUpdateDriverIntakeCorporateFleetVehicle.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+ 
+PROCEDURE "OBS_prCreateUpdateDriverIntakeCorporateFleetVehicle" (
+    IN    FLVID       BIGINT,               -- Corporate fleet vehicle Primary key
+    IN    OBSID       BIGINT,               -- Driver Observation Primary key
+    IN    ASTNO       INTEGER,              -- Asset Number
+    IN    ASTDS       NVARCHAR(1000),       -- Asset Description
+    IN    ASTID       INTEGER,              -- Asset ID
+    IN    ASTTP       NVARCHAR(50),         -- Asset Type
+    IN    ASTTD       NVARCHAR(1000),       -- Asset Type Description
+    IN    LICPL       NVARCHAR(300),        -- Licence Plate
+    IN    SRLNO       NVARCHAR(300),        -- Serial Number
+    IN    LOCID       NVARCHAR(500),        -- Location
+    IN    LOCDS       NVARCHAR(1000),       -- Location Description
+    IN    STATS       NVARCHAR(50),         -- Status
+    IN    SITNM       NVARCHAR(300),        -- Site Name
+    IN    MODEL       NVARCHAR(300),        -- Model
+    IN    SRVAD       NVARCHAR(1000),       -- Service Address
+    IN    PRLOC       NVARCHAR(500),        -- Parent Location
+    IN    FLMGR       NVARCHAR(50),         -- Fleet Manager ID
+    IN    ISDEL       NVARCHAR(1)           -- Is Deleted Flag
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA "HSBG"
+--   READS SQL DATA 
+   AS
+BEGIN
+
+   IF :FLVID = 0 THEN 
+   
+       -- Insert into Coporate Fleet Vehicle (EveryTime new Entry Will be recorded)
+       INSERT INTO "OBS_T_CRPFV" (
+            OBSID, ASTNO, ASTDS, ASTID, ASTTP, ASTTD, LICPL, SRLNO,
+            LOCID, LOCDS, STATS, SITNM, MODEL, SRVAD, PRLOC, FLMGR,
+            CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
+        ) VALUES (
+            OBSID, ASTNO, ASTDS, ASTID, ASTTP, ASTTD, LICPL, SRLNO,
+            LOCID, LOCDS, STATS, SITNM, MODEL, SRVAD, PRLOC, FLMGR,
+            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+        );
+        
+    ELSE
+        
+        -- If user removes the Coporate Fleet Vehicle then change flag
+        UPDATE "OBS_T_CRPFV" SET ISDEL=:ISDEL,
+        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_USER
+        WHERE FLVID=:FLVID ;
+        
+    END IF;
+   
+END

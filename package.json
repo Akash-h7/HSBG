@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
+    "@cap-js-community/odata-v2-adapter": "^1.16.3",
     "@cap-js/hana": "^3",
     "@sap/cds": "^10",
-    "@sap/xssec": "^4"
+    "@sap/xssec": "^4",
+    "express": "^5.3.0"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^3",
@@ -18,10 +20,7 @@
   "cds": {
     "requires": {
       "[hybrid]": {
-        "auth": "xsuaa",
-        "[hybrid]": {
-          "auth": "mocked"
-        }
+        "auth": "mocked"
       }
     }
   }

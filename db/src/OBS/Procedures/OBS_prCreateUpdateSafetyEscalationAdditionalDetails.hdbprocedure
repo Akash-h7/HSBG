@@ -1,0 +1,41 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 03/12/2026												                                       */
+/* Application Name				: Safety Observation - Close Out Escalation -Additional Details                                                                               */
+/* Procedure Name 				: OBS_prCreateUpdateSafetyEscalationAdditionalDetails.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+ 
+PROCEDURE "OBS_prCreateUpdateSafetyEscalationAdditionalDetails" (
+    IN   ESCID     BIGINT,           -- Action required (Escalation) Primary Key ID
+    IN   OBSID     BIGINT,           -- Observation Safety Primary key
+    IN   ADDRQ     INTEGER,          -- Additional action required (Master ID)
+    IN   ISDEL     NVARCHAR(1)       -- Is Deleted Flag
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+--   DEFAULT SCHEMA "HSBG"
+--   READS SQL DATA 
+   AS
+BEGIN
+
+   IF :ESCID = 0 THEN
+   
+       -- Insert into Escalation table
+       INSERT INTO "OBS_T_ESCLT" (
+            OBSID, ADDRQ,
+            CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
+        ) VALUES (
+            OBSID, ADDRQ,
+            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+        );
+        
+    ELSE
+        
+        -- if user removed the additional section then change the flag
+        UPDATE "OBS_T_ESCLT" SET ISDEL=:ISDEL,
+        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_USER
+        WHERE ESCID=:ESCID AND OBSID=:OBSID;
+
+    END IF;
+   
+END

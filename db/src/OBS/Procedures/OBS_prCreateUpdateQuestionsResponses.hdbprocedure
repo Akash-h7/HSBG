@@ -1,0 +1,46 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 10/12/2026												                                       */
+/* Application Name				: Observation Intake - Type of Observation (Safety/Driver) for Questions Response (id)                                                                              */
+/* Procedure Name 				: OBS_prCreateUpdateQuestionsResponses.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+ 
+PROCEDURE "OBS_prCreateUpdateQuestionsResponses" (
+    IN    SFTID    BIGINT,             -- Safety Response Tabs of type of safety Primary Key ID
+    IN    SOBID    BIGINT,             -- Type of Safety Observation ID Primary Key of table OBS_T_TOSFT
+    IN    OBSID    BIGINT,             -- Safety Observation Primary key
+    IN    RESPN    INTEGER,            -- Response (Master id eg- At Risk =1, N/A =2, Yard =3, Road =4, etc)
+    IN    ISDEL    NVARCHAR(1)         -- Is Deleted Flag
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+--   DEFAULT SCHEMA "HSBG"
+--   READS SQL DATA 
+   AS
+BEGIN
+    DECLARE R_COUNT INTEGER;
+    
+    SELECT COUNT(1) INTO R_COUNT FROM "OBS_T_RESPO" WHERE SFTID=:SFTID AND SOBID=:SOBID AND OBSID=:OBSID ;
+    
+    IF R_COUNT = 0 THEN
+   
+       -- Insert into Questions Response (id)  (EveryTime new Entry Will be recorded)
+       INSERT INTO "OBS_T_RESPO" (
+            SFTID, SOBID, OBSID, RESPN, 
+            CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
+        ) VALUES (
+            SFTID, SOBID, OBSID, RESPN,
+            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+        );
+        
+    ELSE 
+    
+        UPDATE "OBS_T_RESPO" SET 
+        RESPN=:RESPN, ISDEL=:ISDEL,
+        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_USER
+        WHERE SFTID=:SFTID AND SOBID=:SOBID ;
+        
+    
+    END IF;
+   
+END

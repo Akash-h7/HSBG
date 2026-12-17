@@ -1,0 +1,73 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 04/12/2026												                                       */
+/* Application Name				: Corrective Action                                                                                */
+/* Procedure Name 				: OBS_prCreateUpdateCorrectiveActionObservation.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+ 
+PROCEDURE "OBS_prCreateUpdateCorrectiveActionObservation" (
+    IN    CATID   BIGINT,            -- Corrective Action Id Primary key
+    IN    OBSID   BIGINT,            -- Safety Observation Primary key
+    IN    SOBID   BIGINT,            -- Type of Safety Observation ID Primary Key of table OBS_T_TOSFT (Pass 0 - for corrective active self tab)
+    IN    SFTID   BIGINT,            -- Safety Response Tabs of type of safety Primary Key ID
+    IN    CAAID   NVARCHAR(50),      -- Corrective Action ID (Sequence )
+    IN    EMPID   NVARCHAR(50),      -- Employee ID
+    IN    SITID   NVARCHAR(30),      -- Site ID
+    IN    QUEID   INTEGER,           -- Item Number (Master ID) as Question ID Primary Key  
+    IN    OBSDS   NVARCHAR(5000),    -- Observations (Description )
+    IN    PRIOT   INTEGER,           -- Priority (Master ID)
+    IN    CACAT   INTEGER,           -- CA Category (Master ID)
+    IN    CRACT   NVARCHAR(5000),    -- Corrective Actions Description
+    IN    DUEDT   DATE,              -- Due Date
+    IN    PRRSP   NVARCHAR(50),      -- Person Responsible
+    IN    STATS   INTEGER,           -- Status (Master ID)
+    IN    ASGTO   NVARCHAR(30),      -- Assigned To Employee ID
+    OUT   OCATID  BIGINT             -- Corrective Action Id Primary key
+) 
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+  -- DEFAULT SCHEMA "HSBG"
+--   READS SQL DATA 
+   AS
+BEGIN
+
+    DECLARE COLUMN_ID INTEGER;
+	DECLARE QU NVARCHAR(150);
+    DECLARE SEQ NVARCHAR(100);
+    
+   IF :CATID = 0 THEN
+   
+       -- Insert into CA table
+       INSERT INTO "OBS_T_CRACT" (
+            OBSID, SOBID, SFTID, CAAID, EMPID,
+            SITID, QUEID, OBSDS, PRIOT, CACAT, CRACT, DUEDT, 
+            PRRSP, STATS, ASGTO,
+            CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
+        ) VALUES (
+            OBSID, SOBID, SFTID, CAAID, EMPID,
+            SITID, QUEID, OBSDS, PRIOT, CACAT, CRACT, DUEDT, 
+            PRRSP, STATS, ASGTO,
+            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+        );
+        
+        SELECT '"_SYS_SEQUENCE_'|| COLUMN_ID||'_#0_#"' INTO SEQ FROM TABLE_COLUMNS WHERE
+        (TABLE_NAME='OBS_T_CRACT') AND COLUMN_NAME='CATID';
+        QU :='select '||SEQ||'.CURRVAL from DUMMY';
+        
+        EXECUTE IMMEDIATE QU INTO OCATID;
+        
+    ELSE
+        
+        -- Update CA
+        UPDATE "OBS_T_CRACT" SET 
+        EMPID=:EMPID, SITID=:SITID, 
+        QUEID=:QUEID, OBSDS=:OBSDS, PRIOT=:PRIOT, CACAT=:CACAT, CRACT=:CRACT, DUEDT=:DUEDT, 
+        PRRSP=:PRRSP, STATS=:STATS, ASGTO=:ASGTO,
+        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_USER
+        WHERE CATID=:CATID AND ISDEL='0';
+        
+        OCATID:=:CATID;
+        
+    END IF;
+   
+END

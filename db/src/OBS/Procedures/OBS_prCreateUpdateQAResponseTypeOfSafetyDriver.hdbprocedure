@@ -1,0 +1,57 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 10/12/2026												                                       */
+/* Application Name				: Observation Intake - Type of Observation (Safety/Driver) for QA Resposne Tabs                                                                              */
+/* Procedure Name 				: OBS_prCreateUpdateQAResponseTypeOfSafetyDriver.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+ 
+PROCEDURE "OBS_prCreateUpdateQAResponseTypeOfSafetyDriver" (
+    IN    SFTID    BIGINT,             -- Safety Response Tabs of type of safety Primary Key ID
+    IN    SOBID    BIGINT,             -- Type of Safety Observation ID Primary Key of table OBS_T_TOSFT
+    IN    OBSID    BIGINT,             -- Safety Observation Primary key
+    IN    QUEID    BIGINT,             -- Question ID Primary Key (Master id)
+    IN    RESTX    NVARCHAR(5000),     -- Response Text Box
+    IN    CMMTX    NVARCHAR(5000),     -- Comment (Description/ Employee Answer / Observer Notes)
+    IN    ISDEL    NVARCHAR(1),        -- Is Deleted Flag
+    OUT   OSFTID   BIGINT              -- Safety Response Tabs of type of safety Primary Key ID
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+--   DEFAULT SCHEMA "HSBG"
+--   READS SQL DATA 
+   AS
+BEGIN
+    
+    DECLARE COLUMN_ID INTEGER;
+	DECLARE QU NVARCHAR(150);
+    DECLARE SEQ NVARCHAR(100);
+ 
+    IF :SFTID = 0 THEN
+   
+       -- Insert into QA Response Type of Safety Observation (Tabs) (EveryTime new Entry Will be recorded)
+       INSERT INTO "OBS_T_RSTAB" (
+            SOBID, OBSID, QUEID, RESTX, CMMTX,
+            CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
+        ) VALUES (
+            SOBID, OBSID, QUEID, RESTX, CMMTX,
+            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+        );
+        
+        SELECT '"_SYS_SEQUENCE_'|| COLUMN_ID||'_#0_#"' INTO SEQ FROM TABLE_COLUMNS WHERE
+        (TABLE_NAME='OBS_T_RSTAB') AND COLUMN_NAME='SFTID';
+        QU :='select '||SEQ||'.CURRVAL from DUMMY';
+        
+        EXECUTE IMMEDIATE QU INTO OSFTID;
+        
+    ELSE 
+    
+        UPDATE "OBS_T_RSTAB" SET 
+        RESTX=:RESTX, CMMTX=:CMMTX, ISDEL=:ISDEL,
+        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_USER
+        WHERE SFTID=:SFTID AND SOBID=:SOBID AND QUEID=:QUEID ;
+        
+        OSFTID:=:SFTID;
+    
+    END IF;
+   
+END

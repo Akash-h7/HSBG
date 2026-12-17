@@ -1,0 +1,30 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 01/12/2026												                                       */
+/* Application Name				: Observation Exception Log                                                                               */
+/* Procedure Name 				: OBS_prCreateExceptionHandling.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+
+PROCEDURE "OBS_prCreateExceptionHandling" ( 
+    IN	APPNM	NVARCHAR(100),		--	Application Name 
+    IN	SRVNM	NVARCHAR(200),		--	Service Name
+    IN	PYLOD	CLOB,				--	Payload
+    IN	ERRTX	NVARCHAR(5000)		--	Error Text
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+  -- DEFAULT SCHEMA "HSBG"
+   -- READS SQL DATA 
+   AS
+BEGIN
+   /*************************************
+       Write your procedure logic 
+   *************************************/
+
+    INSERT INTO "OBS_T_EXCPT" (
+        USRID, APPNM, SRVNM, PYLOD, ERRTX, CRTDT, CRTTM, CRTBY, ISDEL
+    ) VALUES (
+        SESSION_USER, APPNM, SRVNM, PYLOD, ERRTX, CURRENT_DATE, CURRENT_TIME, SESSION_USER, '0'
+    );   
+
+END

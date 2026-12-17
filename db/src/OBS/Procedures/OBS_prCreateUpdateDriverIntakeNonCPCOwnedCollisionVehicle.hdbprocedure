@@ -1,0 +1,54 @@
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 08/12/2026												                                       */
+/* Application Name				: Driver Observation Intake - Motor Vehicle Collision Reporting - Non-CPC Owned                                                                               */
+/* Procedure Name 				: OBS_prCreateUpdateDriverIntakeNonCPCOwnedCollisionVehicle.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+ 
+PROCEDURE "OBS_prCreateUpdateDriverIntakeNonCPCOwnedCollisionVehicle" (
+    IN   NONID   BIGINT,             -- Non-CPC Primary key
+    IN   OBSID   BIGINT,             -- Driver Observation Primary key
+    IN   VHCDS   INTEGER,            -- Description of Vehicle (Master id)
+    IN   LICPL   NVARCHAR(500),      -- Licence Plate
+    IN   VHCOW   NVARCHAR(500),      -- Vehicle Company / Owner Name
+    IN   DRVIC   NVARCHAR(500),      -- Driver Insurance Provider and Policy Number
+    IN   VHCOR   INTEGER,            -- Vehicle Ownership (Master Id)
+    IN   PRVRG   INTEGER,            -- Province of Registration (Master Id)
+    IN   DRVNM   NVARCHAR(500),      -- Name of Vehicle Driver
+    IN   VHYMM   NVARCHAR(500),      -- Vehicle Year / Make / Model
+    IN   DRVLC   NVARCHAR(500),      -- Vehicle Driver Licence
+    IN   VHCLR   NVARCHAR(500),      -- Vehicle Colour
+    IN   DRVAD   NVARCHAR(500),      -- Driver Address
+    IN   DRCNT   NVARCHAR(250),      -- Driver Contact
+    IN   ISDEL   NVARCHAR(1)         -- Is Deleted Flag
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+  -- DEFAULT SCHEMA "HSBG"
+--   READS SQL DATA 
+   AS
+BEGIN
+
+   IF :NONID = 0 THEN 
+   
+       -- Insert into Non-CPC Owned (EveryTime new Entry Will be recorded)
+       INSERT INTO "OBS_T_NONCP" (
+            OBSID, VHCDS, LICPL, VHCOW, DRVIC, VHCOR, 
+            PRVRG, DRVNM, VHYMM, DRVLC, VHCLR, DRVAD, DRCNT,
+            CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
+        ) VALUES (
+            OBSID, VHCDS, LICPL, VHCOW, DRVIC, VHCOR, 
+            PRVRG, DRVNM, VHYMM, DRVLC, VHCLR, DRVAD, DRCNT,
+            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+        );
+        
+    ELSE
+        
+        -- If user removes the Non-CPC Owned then change flag
+        UPDATE "OBS_T_NONCP" SET ISDEL=:ISDEL,
+        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_USER
+        WHERE NONID=:NONID ;
+        
+    END IF;
+   
+END

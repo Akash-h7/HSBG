@@ -1,0 +1,53 @@
+PROCEDURE "OBS_CreateUpdateNonCPCVehicle"( 
+    IN NONID BIGINT,             -- Non-CPC Primary Key. Pass 0 for Insert, Existing ID for Update 
+    IN OBSID BIGINT,             -- Observation Safety Primary key
+    IN VHCDS INTEGER,            -- Description of Vehicle (Master ID)
+    IN LICPL NVARCHAR(500),      -- Licence Plate
+    IN VHCOW NVARCHAR(500),      -- Vehicle Company / Owner Name
+    IN DRVIC NVARCHAR(500),      -- Driver Insurance Provider and Policy Number
+    IN VHCOR INTEGER,            -- Vehicle Ownership (Master ID)
+    IN PRVRG INTEGER,            -- Province of Registration (Master ID)
+    IN DRVNM NVARCHAR(500),      -- Name of Vehicle Driver
+    IN VHYMM NVARCHAR(500),      -- Vehicle Year / Make / Model
+    IN DRVLC NVARCHAR(500),      -- Vehicle Driver Licence
+    IN VHCLR NVARCHAR(500),      -- Vehicle Colour
+    IN DRVAD NVARCHAR(500),      -- Driver Address
+    IN DRCNT NVARCHAR(250),      -- Driver Contact
+    IN ISDEL NVARCHAR(1)         -- Is deleted flag
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA <default_schema_name>
+   --READS SQL DATA 
+   AS
+BEGIN
+   /*************************************
+       Write your procedure logic
+   *************************************/
+
+    IF :NONID = 0 THEN
+
+        INSERT INTO "OBS_T_NONCP"
+        (
+            OBSID, VHCDS, LICPL, VHCOW, DRVIC, VHCOR, PRVRG, DRVNM, VHYMM, DRVLC, VHCLR, DRVAD, DRCNT, CRTDT, CRTTM, CRTBY, ISDEL
+        )
+        VALUES
+        (
+            :OBSID, :VHCDS, :LICPL, :VHCOW, :DRVIC, :VHCOR, :PRVRG, :DRVNM, :VHYMM, :DRVLC, :VHCLR, :DRVAD, :DRCNT, CURRENT_DATE, CURRENT_TIME, SESSION_USER, '0'
+        );
+
+    ELSE
+
+        UPDATE "OBS_T_NONCP"
+        SET
+            OBSID =:OBSID, VHCDS =:VHCDS, LICPL =:LICPL, VHCOW =:VHCOW, DRVIC =:DRVIC, VHCOR =:VHCOR, PRVRG =:PRVRG,
+            DRVNM =:DRVNM, VHYMM =:VHYMM, DRVLC =:DRVLC, VHCLR =:VHCLR, DRVAD =:DRVAD, DRCNT =:DRCNT, CHNDT =CURRENT_DATE, CHNTM =CURRENT_TIME,
+            CHNBY =SESSION_USER, ISDEL=:ISDEL
+        WHERE NONID =:NONID;
+
+    END IF;
+
+END
+
+
+
