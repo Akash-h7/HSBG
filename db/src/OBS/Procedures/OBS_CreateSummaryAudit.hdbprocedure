@@ -1,0 +1,25 @@
+PROCEDURE "OBS_CreateSummaryAudit"( 
+    IN  ACTON  INTEGER,      -- Action Performed
+    IN  OBSID  BIGINT,       -- Observation Safety Primary key
+    IN  ITYPE  INTEGER,      -- Intake Type Safety Observation Intake =1 / Driver Safety Intake=2 (Master Id)
+    IN  APLCT  NVARCHAR(50), -- Application Type
+    IN  UPDDT  DATE,         -- Updated Date
+    IN  UPDTM  TIME          -- Updated Time
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA <default_schema_name>
+   READS SQL DATA AS
+BEGIN
+   /*************************************
+       Write your procedure logic
+   *************************************/
+   INSERT INTO "OBS_T_SUMRY" (
+       ACTON,UPDBY, UPDDT, UPDTM, OBSID, ITYPE,
+       CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL, APLCT
+   )
+   VALUES( 
+       :ACTON, SESSION_USER, UPDDT, UPDTM, :OBSID, :ITYPE,
+       CURRENT_DATE,CURRENT_TIME, SESSION_USER, NULL,NULL,NULL, '0', :APLCT
+   );
+END
