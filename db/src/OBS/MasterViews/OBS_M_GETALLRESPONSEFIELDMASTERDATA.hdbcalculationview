@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="OBS_M_GETALLRESPONSEFIELDMASTERDATA" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" application="BAS">
+<descriptions defaultDescription="OBS_M_GETALLRESPONSEFIELDMASTERDATA"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="OBS_M_RESPO">
+    <resourceUri>OBS_M_RESPO</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews/>
+
+<logicalModel id="OBS_M_RESPO">
+  <attributes>
+    <attribute id="PMKID" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Response Primary Key"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="PMKID"/>
+    </attribute>
+    <attribute id="RESID" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Response Master ID"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="RESID"/>
+    </attribute>
+    <attribute id="ITYPE" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Intake - Type Safety Observation Intake = 1 / Driver Safety Intake = 2 (Master Id)"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="ITYPE"/>
+    </attribute>
+    <attribute id="RESEN" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Response Text English Lang"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="RESEN"/>
+    </attribute>
+    <attribute id="RESFR" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Response Text French Lang"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="RESFR"/>
+    </attribute>
+    <attribute id="TYPID" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Information Type ID"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="TYPID"/>
+    </attribute>
+    <attribute id="CLMID" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Column Id"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="CLMID"/>
+    </attribute>
+    <attribute id="UISEQ" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Sequence for Radio Button Direct Binding"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="UISEQ"/>
+    </attribute>
+    <attribute id="ISACT" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Is Active/Inactive"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="ISACT"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+    
+  </shapes>
+</layout>
+</Calculation:scenario>

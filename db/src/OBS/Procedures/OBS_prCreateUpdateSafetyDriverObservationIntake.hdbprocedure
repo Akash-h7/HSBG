@@ -1,5 +1,12 @@
-PROCEDURE "OBS_prCreateUpdateSafetyDriverObservationIntake"(
-IN      OBSID           BIGINT,                 -- Observation Safety/Driver Primary key
+/************************************* Project : HSBG ******************************************************************************/
+/* Developer Name 				: Piyush Zagade, Akash Hade											                                           */
+/* Date      					: 02/12/2026												                                       */
+/* Application Name				: Observation Intake - Safety/Driver                                                                            */
+/* Procedure Name 				: OBS_prCreateUpdateSafetyDriverObservationIntake.hdbprocedure				                                       */
+/************************************************************************************************************************************/
+
+PROCEDURE "OBS_prCreateUpdateSafetyDriverObservationIntake" (
+    IN      OBSID           BIGINT,                 -- Observation Safety/Driver Primary key
     IN      ITYPE           INTEGER,                -- Intake Type Safety Observation Intake =1 / Driver Safety Intake=2 (Master Id)
     IN      OBSNO           NVARCHAR(30),           -- Observation Sequence Number / Log (Sequence)
     IN      EVNDT           DATE,                   -- Event Date / Reporting Date
@@ -64,25 +71,21 @@ IN      OBSID           BIGINT,                 -- Observation Safety/Driver Pri
     IN      TRGDT           DATE,                   -- Target Follow-up Date
     IN      BHREG           NVARCHAR(5000),         -- What safe behaviours should be recognized? (i.e. Correct PPE usage Safe Lifting Practices Safe Driving Behaviour Strong Situational Awareness)
     IN      GEORG           NVARCHAR(250),          -- Geographical Region (the region of the employee observed)
-    IN      OBSTS           INTEGER,                -- Observation Status(Master ID)
     IN      ISDRF           NVARCHAR(1),            -- Is Saved as Draft (Yes = 1  No = 0)
     IN      DRFNO           NVARCHAR(30),           -- Draft No Sequence generated.
     IN      ISSBM           NVARCHAR(1),            -- Is Submiteed (Yes = 1  No = 0)
     OUT     OOBSID          BIGINT                  -- Observation Safety Primary key  
- )
+)
    LANGUAGE SQLSCRIPT
    SQL SECURITY INVOKER
-   --DEFAULT SCHEMA <default_schema_name>
-   --READS SQL DATA 
+--   DEFAULT SCHEMA "HSBG"
+--   READS SQL DATA
    AS
 BEGIN
-   /*************************************
-       Write your procedure logic
-   *************************************/
 
-DECLARE COLUMN_ID INTEGER;
-   DECLARE QU NVARCHAR(150); 
-   DECLARE SEQ NVARCHAR(100);
+    DECLARE COLUMN_ID INTEGER;
+	DECLARE QU NVARCHAR(150);
+    DECLARE SEQ NVARCHAR(100);
     
     DECLARE I_SBMDT DATE;                -- Submitted Date 
     DECLARE I_SBMTB NVARCHAR(30);        -- Submitted By 
@@ -112,35 +115,34 @@ DECLARE COLUMN_ID INTEGER;
             CRTDT, CRTTM, CRTBY, CHNDT, CHNTM, CHNBY, ISDEL
         )
         VALUES (
-            ITYPE, OBSNO, EVNDT, EVNTM, SESSION_USER, RCRDT, RCRTM, EMPID, EMPPS, EPSEN, EPSFR, PSCAL, PSTDT, REGIN,
+            ITYPE, OBSNO, EVNDT, EVNTM, SESSION_CONTEXT('APPLICATIONUSER'), RCRDT, RCRTM, EMPID, EMPPS, EPSEN, EPSFR, PSCAL, PSTDT, REGIN,
             UNITX, ORGUN, ORGEN, ORGFR, CSTCN, CSTEN, CSTFR, WKLOC, PRSUB, STEID, SUPID, MGRID,
             GMEMPID, VPEMPID, SVPEMPID, MGRPERSONNELID, SUPERITENDEEID, DIRECTOR, HIREDATE,
             PROBS, LNKID, RISKP, PRDTL, DSCRM, SITID, LJHID, STRET, WCITY, STPRV,
             WPSCD, EXFST, INFST, PRPNT, RTOFC, LCWRA, FLTVH, NCPCV, DESFB, TMOBS, PRTOB, PRTSP,
-            BEHAV, RSKDS, RCRSK, ISSUE, ISNCR, FLREQ, ISLOG, TRGDT, BHREG, GEORG, OBSTS,
+            BEHAV, RSKDS, RCRSK, ISSUE, ISNCR, FLREQ, ISLOG, TRGDT, BHREG, GEORG, 74,
             
             -- Note :  - If input(ISDRF) is 1 (Draft), submitted(ISSBM) becomes 0.
             -- Note :  - If input(ISDRF) is 0 (Submitted), submitted(ISSBM) becomes 1.  similarly for input submitted
             CASE WHEN :ISDRF = '1' THEN '1' ELSE '0' END,             --(ISDRF) IF its Saved as Draft (Yes = 1 No = 0) then insert 1 as Yes else 0 as No  
             :DRFNO,                                                   --(DRFNO) Either it will be generated / Null
-            CASE WHEN :ISDRF = '1' THEN SESSION_USER ELSE NULL END ,  --(DRFBY) IF its Saved as Draft (Yes = 1 No = 0) then insert Session_user  else null
+            CASE WHEN :ISDRF = '1' THEN SESSION_CONTEXT('APPLICATIONUSER') ELSE NULL END ,  --(DRFBY) IF its Saved as Draft (Yes = 1 No = 0) then insert SESSION_CONTEXT('APPLICATIONUSER')  else null
             CASE WHEN :ISDRF = '1' THEN :RCRDT ELSE NULL END ,        --(DRFDT) IF its Saved as Draft (Yes = 1 No = 0) then insert current date for draft  else null
             
             -- Note :  - If input(ISSBM) is 1 (submitted), Draft(ISDRF) becomes 0.
             -- Note :  - If input(ISSBM) is 0 (Draft), Draft(ISDRF) becomes 1.  
             CASE WHEN :ISSBM = '1' THEN '1' ELSE '0' END,                 -- (ISSBM) IF its Submitted (Yes = 1 No = 0) then insert 1 as Yes else 0 as No
-            CASE WHEN :ISSBM = '1' THEN SESSION_USER ELSE NULL END ,      -- (SBMTB) IF its Submitted (Yes = 1 No = 0) then insert Session_user  else null
+            CASE WHEN :ISSBM = '1' THEN SESSION_CONTEXT('APPLICATIONUSER') ELSE NULL END ,      -- (SBMTB) IF its Submitted (Yes = 1 No = 0) then insert SESSION_CONTEXT('APPLICATIONUSER')  else null
             CASE WHEN :ISSBM = '1' THEN :RCRDT ELSE NULL END ,            -- (SBMTD) IF its Submitted (Yes = 1 No = 0) then insert current date for draft  else null
 
-            CURRENT_DATE, CURRENT_TIME, SESSION_USER, NULL, NULL, NULL, '0'
+            CURRENT_DATE, CURRENT_TIME, SESSION_CONTEXT('APPLICATIONUSER'), NULL, NULL, NULL, '0'
         );
             
-        SELECT '"_SYS_SEQUENCE_'|| COLUMN_ID||'_#0_#"' INTO SEQ FROM TABLE_COLUMNS WHERE (TABLE_NAME='OBS_T_OBSTS') AND COLUMN_NAME='OBSID';
-       QU :='select '||SEQ||'.CURRVAL from DUMMY';
-       
-       EXECUTE IMMEDIATE QU INTO OOBSID;
-         
-        --EXECUTE IMMEDIATE QU INTO OOBSID;
+        SELECT '"_SYS_SEQUENCE_'|| COLUMN_ID||'_#0_#"' INTO SEQ FROM TABLE_COLUMNS WHERE
+        (TABLE_NAME='OBS_T_OBSTS') AND COLUMN_NAME='OBSID';
+        QU :='select '||SEQ||'.CURRVAL from DUMMY';
+        
+        EXECUTE IMMEDIATE QU INTO OOBSID;
          
     ELSE 
         -- Select Draft and submit date 
@@ -149,7 +151,7 @@ DECLARE COLUMN_ID INTEGER;
         FROM "OBS_T_OBSTS" WHERE OBSID=:OBSID AND ISDEL='0';
     
         UPDATE "OBS_T_OBSTS" SET
-        EVNDT=:EVNDT, EVNTM=:EVNTM, ETRBY=SESSION_USER, RCRDT=:RCRDT, RCRTM=:RCRTM, EMPID=:EMPID, EMPPS=:EMPPS, EPSEN=:EPSEN, EPSFR=:EPSFR, PSCAL=:PSCAL, PSTDT=:PSTDT,
+        EVNDT=:EVNDT, EVNTM=:EVNTM, ETRBY=SESSION_CONTEXT('APPLICATIONUSER'), RCRDT=:RCRDT, RCRTM=:RCRTM, EMPID=:EMPID, EMPPS=:EMPPS, EPSEN=:EPSEN, EPSFR=:EPSFR, PSCAL=:PSCAL, PSTDT=:PSTDT,
         REGIN=:REGIN, UNITX=:UNITX, ORGUN=:ORGUN, ORGEN=:ORGEN, ORGFR=:ORGFR, CSTCN=:CSTCN, CSTEN=:CSTEN, CSTFR=:CSTFR, WKLOC=:WKLOC, PRSUB=:PRSUB, STEID=:STEID,
         SUPID=:SUPID, MGRID=:MGRID, GMEMPID=:GMEMPID, VPEMPID=:VPEMPID, SVPEMPID=:SVPEMPID, MGRPERSONNELID=:MGRPERSONNELID, SUPERITENDEEID=:SUPERITENDEEID, 
         DIRECTOR=:DIRECTOR, HIREDATE=:HIREDATE, PROBS=:PROBS, LNKID=:LNKID, RISKP=:RISKP, PRDTL=:PRDTL, DSCRM=:DSCRM, SITID=:SITID,
@@ -157,18 +159,18 @@ DECLARE COLUMN_ID INTEGER;
         STPRV=:STPRV, WPSCD=:WPSCD, EXFST=:EXFST, INFST=:INFST, PRPNT=:PRPNT, RTOFC=:RTOFC, LCWRA=:LCWRA, FLTVH=:FLTVH,
         NCPCV=:NCPCV, DESFB=:DESFB, TMOBS=:TMOBS, PRTOB=:PRTOB, PRTSP=:PRTSP,
         BEHAV=:BEHAV, RSKDS=:RSKDS, RCRSK=:RCRSK, ISSUE=:ISSUE, ISNCR=:ISNCR, FLREQ=:FLREQ, ISLOG=:ISLOG, TRGDT=:TRGDT,
-        BHREG=:BHREG, GEORG=:GEORG, OBSTS=:OBSTS,
+        BHREG=:BHREG, GEORG=:GEORG,
         
         -- isdraft if received 1 means its been again saved as draft and submited will be passed as 0
         ISDRF= CASE WHEN :ISDRF = '1' THEN '1' ELSE '0' END,                      -- Is draft flag
         DRFDT= CASE WHEN :ISDRF = '1' THEN :RCRDT ELSE I_DRFDT END,             -- Draft date
-        DRFBY= CASE WHEN :ISDRF = '1' THEN SESSION_USER ELSE I_DRFBY END,       -- Is draft By
+        DRFBY= CASE WHEN :ISDRF = '1' THEN SESSION_CONTEXT('APPLICATIONUSER') ELSE I_DRFBY END,       -- Is draft By
         
         -- if ISSBM= 1 then update the submitted by and date otherwise set them null (its been saved as draft)
         ISSBM= CASE WHEN :ISSBM = '1' THEN '1' ELSE '0' END,                  -- (ISSBM) IF its Submitted (Yes = 1 No = 0) then insert 1 as Yes else 0 as No
         SBMTD= CASE WHEN :ISSBM = '1' THEN :RCRDT ELSE I_SBMDT END,           -- Submitted Date
-        SBMTB= CASE WHEN :ISSBM = '1' THEN SESSION_USER ELSE I_SBMTB END,     -- Submitted By
-        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_USER  
+        SBMTB= CASE WHEN :ISSBM = '1' THEN SESSION_CONTEXT('APPLICATIONUSER') ELSE I_SBMTB END,     -- Submitted By
+        CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, CHNBY=SESSION_CONTEXT('APPLICATIONUSER')  
         WHERE OBSID=:OBSID AND ISDEL='0';
 
         OOBSID:=:OBSID;
@@ -178,18 +180,15 @@ DECLARE COLUMN_ID INTEGER;
     IF  :ISSBM = '1' THEN
     
         -- First Time Submitted Date and Submitted By
-        UPDATE "OBS_T_OBSTS" SET  OCRDT=:RCRDT, FSBDT=:RCRDT, FSBBY = SESSION_USER
+        UPDATE "OBS_T_OBSTS" SET  OCRDT=:RCRDT, FSBDT=:RCRDT, FSBBY = SESSION_CONTEXT('APPLICATIONUSER')
         WHERE OBSID=:OOBSID AND ISDEL='0' AND FSBDT IS NULL;
     
     ELSEIF  :ISDRF = '1' THEN
     
          -- First Time Draft Date and Draft By
-        UPDATE "OBS_T_OBSTS" SET FDRDT=:RCRDT, FDRBY = SESSION_USER
+        UPDATE "OBS_T_OBSTS" SET FDRDT=:RCRDT, FDRBY = SESSION_CONTEXT('APPLICATIONUSER')
         WHERE OBSID=:OOBSID AND ISDEL='0' AND FDRDT IS NULL;
     
     END IF;
-
+   
 END
-
-
-

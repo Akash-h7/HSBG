@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="OBS_M_GETALLTYPEOFSAFETYMASTERDATA" applyPrivilegeType="NONE" dataCategory="CUBE" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Aggregation" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" application="BAS">
+<descriptions defaultDescription="OBS_M_GETALLTYPEOFSAFETYMASTERDATA"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="OBS_M_TYPSF">
+    <resourceUri>OBS_M_TYPSF</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews/>
+
+<logicalModel id="OBS_M_TYPSF">
+  <attributes>
+    <attribute id="ENTXT" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Safety Text English Lang"/>
+      <keyMapping columnObjectName="OBS_M_TYPSF" columnName="ENTXT"/>
+    </attribute>
+    <attribute id="FRTXT" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Safety Text French Lang"/>
+      <keyMapping columnObjectName="OBS_M_TYPSF" columnName="FRTXT"/>
+    </attribute>
+    <attribute id="ISACT" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Is Active/Inactive"/>
+      <keyMapping columnObjectName="OBS_M_TYPSF" columnName="ISACT"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="PKMID" order="1" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Type of Safety Tabs Primary Key"/>
+      <measureMapping columnObjectName="OBS_M_TYPSF" columnName="PKMID"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="TSFID" order="2" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Master ID Type of Safety Tabs"/>
+      <measureMapping columnObjectName="OBS_M_TYPSF" columnName="TSFID"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="ITYPE" order="3" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Intake - Type Safety Observation Intake = 1 / Driver Safety Intake = 2 (Master Id)"/>
+      <measureMapping columnObjectName="OBS_M_TYPSF" columnName="ITYPE"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="TYPID" order="6" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Information Type ID"/>
+      <measureMapping columnObjectName="OBS_M_TYPSF" columnName="TYPID"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="CLMID" order="7" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Column Id"/>
+      <measureMapping columnObjectName="OBS_M_TYPSF" columnName="CLMID"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+  <localDimensions/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+    
+  </shapes>
+</layout>
+</Calculation:scenario>

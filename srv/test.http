@@ -5,3 +5,12 @@ Content-Type: application/json
 {
     "D4OXYPALUYAIDNSP": "{\"Incident\":{\"SECTN\":\"1001\",\"SECFR\":\"0\"}}"
 }
+
+
+###
+POST http://localhost:4004/odata/v4/safety-obs-intake-services/CreateUpdateObsIntake
+Content-Type: application/json
+
+{
+  "QGRFYTJUOTDVUBYJ": "{\"Observation\":{\"OBSID\":0,\"ITYPE\":1,\"EVNDT\":\"2026-12-20\",\"EVNTM\":\"10:30:00\",\"RCRDT\":\"2026-12-20\",\"RCRTM\":\"10:35:00\",\"EMPID\":\"SLS1197\",\"PROBS\":0,\"LNKID\":null,\"RISKP\":1,\"PRDTL\":\"Previous observation reference document number REF-001\",\"DSCRM\":\"Corrective measures implemented and communicated to the employee\",\"SITID\":\"SITE-001\",\"LJHID\":1001,\"STRET\":\"100 Main Street\",\"WCITY\":\"Toronto\",\"STPRV\":\"ON\",\"WPSCD\":\"M5V 2T6\",\"EXFST\":1,\"INFST\":0,\"PRPNT\":0,\"RTOFC\":0,\"LCWRA\":\"Warehouse Area A\",\"FLTVH\":0,\"NCPCV\":1,\"DESFB\":\"Employee was coached on safe working practices\",\"TMOBS\":15,\"PRTOB\":1,\"PRTSP\":101,\"BEHAV\":1,\"RSKDS\":\"Unsafe lifting posture observed\",\"RCRSK\":102,\"ISSUE\":1,\"ISNCR\":\"\",\"FLREQ\":0,\"ISLOG\":1,\"TRGDT\":\"2026-12-27\",\"BHREG\":\"Safe lifting practices and correct PPE usage\",\"ISDRF\":1,\"ISSBM\":0,\"ObserverDetails\":[{\"ODTID\":\"0\",\"EMPID\":\"SLS1197\",\"ISDEL\":\"0\"},{\"ODTID\":\"0\",\"EMPID\":\"SLS1197\",\"ISDEL\":\"0\"}],\"TypeOfSafetyObs\":[],\"CloseOutActionRequired\":[],\"CorrectiveAction\":[],\"Notes\":[],\"CorporateFleetVehicles\":[],\"NonCPCVehicle\":[]}}"
+}

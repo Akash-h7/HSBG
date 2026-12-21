@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="OBS_M_GETALLMASTERDATA" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" application="BAS">
+<descriptions defaultDescription="OBS_M_GETALLMASTERDATA"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="OBS_M_MASTR">
+    <resourceUri>OBS_M_MASTR</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews/>
+
+<logicalModel id="OBS_M_MASTR">
+  <attributes>
+    <attribute id="PKMID" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Primary Key Master ID"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="PKMID"/>
+    </attribute>
+    <attribute id="MSTID" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Master ID"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="MSTID"/>
+    </attribute>
+    <attribute id="ENTYP" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="English Type"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="ENTYP"/>
+    </attribute>
+    <attribute id="FRTYP" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="French Type"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="FRTYP"/>
+    </attribute>
+    <attribute id="ENTXT" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Text English Lang"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="ENTXT"/>
+    </attribute>
+    <attribute id="FRTXT" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Text French Lang"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="FRTXT"/>
+    </attribute>
+    <attribute id="SBTYP" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Sub Type"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="SBTYP"/>
+    </attribute>
+    <attribute id="FRSTP" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="French Sub Type"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="FRSTP"/>
+    </attribute>
+    <attribute id="TYPID" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Information Type ID"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="TYPID"/>
+    </attribute>
+    <attribute id="CLMID" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Column Id"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="CLMID"/>
+    </attribute>
+    <attribute id="APTYP" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Application Type"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="APTYP"/>
+    </attribute>
+    <attribute id="ISACT" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Is Active Inactive (MSTID)"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="ISACT"/>
+    </attribute>
+    <attribute id="ISSTC" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Is Static (Yes =1/ No =0)"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="ISSTC"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+    
+  </shapes>
+</layout>
+</Calculation:scenario>
