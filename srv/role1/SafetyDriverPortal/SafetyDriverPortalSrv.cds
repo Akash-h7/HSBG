@@ -14,6 +14,9 @@ service SafetyObsPortalServices {
     // Get Encryption key
     view vojcvevzwqjgngzn as select from OBS.M.GETENCRYPTIONKEY where MSTID = 3;
 
+    // Get Master Data of Type of Driver safety master data
+    view oowqzrlfyvcqlqjy as select from OBS.M.GETDRIVERQUESTIONSTABSMASTERDATA;
+
     // Post Create Update Safety Driver Observation Service
     action CreateUpdateObsIntake(QGRFYTJUOTDVUBYJ: String) returns String;
 }

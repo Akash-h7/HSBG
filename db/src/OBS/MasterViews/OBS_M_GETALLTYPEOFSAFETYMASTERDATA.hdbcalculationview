@@ -11,7 +11,7 @@
 <snapshotProcedures/>
 <calculationViews/>
 
-<logicalModel id="OBS_M_TYPSF">
+<logicalModel id="OBS_M_TYPSF" filterExpressionLanguage="SQL">
   <attributes>
     <attribute id="ENTXT" order="4" displayAttribute="false" attributeHierarchyActive="false">
       <descriptions defaultDescription="Safety Text English Lang"/>
@@ -24,6 +24,11 @@
     <attribute id="ISACT" order="8" displayAttribute="false" attributeHierarchyActive="false">
       <descriptions defaultDescription="Is Active/Inactive"/>
       <keyMapping columnObjectName="OBS_M_TYPSF" columnName="ISACT"/>
+    </attribute>
+  
+    <attribute id="ISDEL" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Is Deleted Flag"/>
+      <keyMapping columnObjectName="OBS_M_TYPSF" columnName="ISDEL"/>
     </attribute>
   </attributes>
   <calculatedAttributes/>
@@ -57,6 +62,10 @@
   <calculatedMeasures/>
   <restrictedMeasures/>
   <localDimensions/>
+
+
+  <filter>&quot;ISDEL&quot;='0'</filter>
+
 </logicalModel>
 <layout>
   <shapes>

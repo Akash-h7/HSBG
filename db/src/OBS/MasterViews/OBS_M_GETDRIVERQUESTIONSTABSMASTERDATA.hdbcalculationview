@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="OBS_M_GETDRIVERQUESTIONSTABSMASTERDATA" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" application="BAS">
+<descriptions defaultDescription="OBS_M_GETDRIVERQUESTIONSTABSMASTERDATA"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="OBS_M_QUEDR">
+    <resourceUri>OBS_M_QUEDR</resourceUri>
+  </DataSource>
+  <DataSource id="OBS_M_TYPSF">
+    <resourceUri>OBS_M_TYPSF</resourceUri>
+  </DataSource>
+  <DataSource id="OBS_M_MASTR">
+    <resourceUri>OBS_M_MASTR</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="QDRID"/>
+      <viewAttribute id="QMSID"/>
+      <viewAttribute id="TSFID"/>
+      <viewAttribute id="ITMNO"/>
+      <viewAttribute id="ENTYP"/>
+      <viewAttribute id="FRTYP"/>
+      <viewAttribute id="COACH"/>
+      <viewAttribute id="COCFR"/>
+      <viewAttribute id="PURPS"/>
+      <viewAttribute id="PURFR"/>
+      <viewAttribute id="TYPID"/>
+      <viewAttribute id="CLMID"/>
+      <viewAttribute id="FLGRS"/>
+      <viewAttribute id="LNKID"/>
+      <viewAttribute id="ISDEL"/>
+      <viewAttribute id="ISACT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="OBS_M_QUEDR"/>
+    <filter>&quot;ISDEL&quot;='0'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_2" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="TSFID"/>
+      <viewAttribute id="ENTXT"/>
+      <viewAttribute id="FRTXT"/>
+      <viewAttribute id="TYPID"/>
+      <viewAttribute id="CLMID"/>
+      <viewAttribute id="ISACT"/>
+      <viewAttribute id="ISDEL"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="OBS_M_TYPSF"/>
+    <filter>&quot;ISDEL&quot;='0'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_3" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="CLMID"/>
+      <viewAttribute id="ENTXT"/>
+      <viewAttribute id="FRTXT"/>
+      <viewAttribute id="ISDEL"/>
+      <viewAttribute id="TYPID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="OBS_M_MASTR"/>
+    <filter>&quot;ISDEL&quot;='0'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_1_1" cardinality="C1_1" joinType="leftOuter" multiJoinNode="Join_1" multiJoinCentralTable="Projection_1" multiJoinOrder="Outside In">
+    <viewAttributes>
+      <viewAttribute id="QDRID"/>
+      <viewAttribute id="QMSID"/>
+      <viewAttribute id="TSFID"/>
+      <viewAttribute id="ITMNO"/>
+      <viewAttribute id="ENTYP"/>
+      <viewAttribute id="FRTYP"/>
+      <viewAttribute id="COACH"/>
+      <viewAttribute id="COCFR"/>
+      <viewAttribute id="PURPS"/>
+      <viewAttribute id="PURFR"/>
+      <viewAttribute id="TYPID"/>
+      <viewAttribute id="CLMID"/>
+      <viewAttribute id="FLGRS"/>
+      <viewAttribute id="LNKID"/>
+      <viewAttribute id="CLMID_1"/>
+      <viewAttribute id="ENTXT_1"/>
+      <viewAttribute id="FRTXT_1"/>
+      <viewAttribute hidden="true" id="JOIN$FLGRS$CLMID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="QDRID" source="QDRID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="QMSID" source="QMSID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="TSFID" source="TSFID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ITMNO" source="ITMNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ENTYP" source="ENTYP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="FRTYP" source="FRTYP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="COACH" source="COACH"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="COCFR" source="COCFR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="PURPS" source="PURPS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="PURFR" source="PURFR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="TYPID" source="TYPID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CLMID" source="CLMID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="FLGRS" source="FLGRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="LNKID" source="LNKID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$FLGRS$CLMID" source="FLGRS"/>
+    </input>
+    <input node="Projection_3">
+      <mapping xsi:type="Calculation:AttributeMapping" target="CLMID_1" source="CLMID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ENTXT_1" source="ENTXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="FRTXT_1" source="FRTXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$FLGRS$CLMID" source="CLMID"/>
+    </input>
+    <joinAttribute name="JOIN$FLGRS$CLMID"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_1_2" cardinality="C1_1" joinType="leftOuter" filterExpressionLanguage="SQL" multiJoinNode="Join_1" multiJoinCentralTable="Projection_1" multiJoinOrder="Outside In">
+    <viewAttributes>
+      <viewAttribute id="QDRID"/>
+      <viewAttribute id="QMSID"/>
+      <viewAttribute id="TSFID"/>
+      <viewAttribute id="ITMNO"/>
+      <viewAttribute id="ENTYP"/>
+      <viewAttribute id="FRTYP"/>
+      <viewAttribute id="COACH"/>
+      <viewAttribute id="COCFR"/>
+      <viewAttribute id="PURPS"/>
+      <viewAttribute id="PURFR"/>
+      <viewAttribute id="TYPID"/>
+      <viewAttribute id="CLMID"/>
+      <viewAttribute id="FLGRS"/>
+      <viewAttribute id="LNKID"/>
+      <viewAttribute id="ENTXT"/>
+      <viewAttribute id="FRTXT"/>
+      <viewAttribute id="CLMID_1"/>
+      <viewAttribute id="ENTXT_1"/>
+      <viewAttribute id="FRTXT_1"/>
+      <viewAttribute hidden="true" id="JOIN$TSFID$TSFID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_1_1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="QDRID" source="QDRID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="QMSID" source="QMSID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="TSFID" source="TSFID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ITMNO" source="ITMNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ENTYP" source="ENTYP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="FRTYP" source="FRTYP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="COACH" source="COACH"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="COCFR" source="COCFR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="PURPS" source="PURPS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="PURFR" source="PURFR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="TYPID" source="TYPID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CLMID" source="CLMID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="FLGRS" source="FLGRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="LNKID" source="LNKID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CLMID_1" source="CLMID_1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ENTXT_1" source="ENTXT_1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="FRTXT_1" source="FRTXT_1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$TSFID$TSFID" source="TSFID"/>
+    </input>
+    <input node="Projection_2">
+      <mapping xsi:type="Calculation:AttributeMapping" target="ENTXT" source="ENTXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="FRTXT" source="FRTXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$TSFID$TSFID" source="TSFID"/>
+    </input>
+    <joinAttribute name="JOIN$TSFID$TSFID"/>
+  </calculationView>
+</calculationViews>
+
+<logicalModel id="Join_1_2">
+  <attributes>
+    <attribute id="QDRID" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Question ID Primary Key"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="QDRID"/>
+    </attribute>
+    <attribute id="QMSID" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Question Master ID primary Key"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="QMSID"/>
+    </attribute>
+    <attribute id="TSFID" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Type of Safety Tabs Primary Key Master ID"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="TSFID"/>
+    </attribute>
+    <attribute id="ITMNO" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Item No. (Eg- D1.01, 1.01)"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="ITMNO"/>
+    </attribute>
+    <attribute id="ENTYP" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="English Type (Coaching/Purpose/Car/Tombstone)"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="ENTYP"/>
+    </attribute>
+    <attribute id="FRTYP" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="French Type (Coaching/Purpose/Car/Tombstone)"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="FRTYP"/>
+    </attribute>
+    <attribute id="COACH" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Text English Lang Coaching Question"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="COACH"/>
+    </attribute>
+    <attribute id="COCFR" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Text French Lang Coaching Question"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="COCFR"/>
+    </attribute>
+    <attribute id="PURPS" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Purpose / Coaching Intent English"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="PURPS"/>
+    </attribute>
+    <attribute id="PURFR" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Purpose / Coaching Intent French"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="PURFR"/>
+    </attribute>
+    <attribute id="TYPID" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Information Type ID"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="TYPID"/>
+    </attribute>
+    <attribute id="CLMID" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Column Id"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="CLMID"/>
+    </attribute>
+    <attribute id="FLGRS" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Observation Response Type Flag -&gt; Radion Button = 1, Drop Down = 2, Text Box = 3,  Rating (Star) = 4, Combo Box = 5, Multi-Combo Box = 6 (Master ID)"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="FLGRS"/>
+    </attribute>
+    <attribute id="LNKID" order="14" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Observation Link ID (Type ID of Master Table - OBS_M_RESPO)"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="LNKID"/>
+    </attribute>
+    <attribute id="ENTXT" order="15" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Safety Text English Lang"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="ENTXT"/>
+    </attribute>
+    <attribute id="FRTXT" order="16" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Safety Text French Lang"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="FRTXT"/>
+    </attribute>
+    <attribute id="CLMID_1" order="17" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Column Id"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="CLMID_1"/>
+    </attribute>
+    <attribute id="ENTXT_1" order="18" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Text English Lang"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="ENTXT_1"/>
+    </attribute>
+    <attribute id="FRTXT_1" order="19" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Text French Lang"/>
+      <keyMapping columnObjectName="Join_1_2" columnName="FRTXT_1"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="361.75405278666415" y="112"/>
+    
+      <rectangleSize width="160"/>
+    </shape>
+    
+  
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="391.9999976158142"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="512" y="391.9999976158142"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_3" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="302" y="391.9999976158142"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="302" y="236.9999988079071"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_1" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput" multiJoinViewNodeName="Join_1">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="145.724609375"/>
+    </shape>
+    <shape modelObjectName="Projection_2" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput" multiJoinViewNodeName="Join_1">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="142.05615234375"/>
+    </shape>
+    <shape modelObjectName="Projection_3" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput" multiJoinViewNodeName="Join_1">
+      <upperLeftCorner x="620" y="30"/>
+      <rectangleSize width="142.05615234375"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

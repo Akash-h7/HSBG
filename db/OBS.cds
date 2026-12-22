@@ -52,4 +52,28 @@ context M {
                 key MSTID : Integer     @title: 'MSTID: Master ID';
                     ENKEY : String(500) @title: 'ENKEY: English Type';
         }
+
+        @cds.persistence.exists
+        @cds.persistence.calcview
+        entity GETDRIVERQUESTIONSTABSMASTERDATA {
+                key QDRID   : Integer      @title: 'QDRID: Question ID Primary Key';
+                    QMSID   : Integer      @title: 'QMSID: Question Master ID primary Key';
+                    TSFID   : Integer      @title: 'TSFID: Type of Safety Tabs Primary Key Master ID';
+                    ITMNO   : String(30)   @title: 'ITMNO: Item No. (Eg- D1.01, 1.01)';
+                    ENTYP   : String(1000) @title: 'ENTYP: English Type (Coaching/Purpose/Car/Tombstone)';
+                    FRTYP   : String(1000) @title: 'FRTYP: French Type (Coaching/Purpose/Car/Tombstone)';
+                    COACH   : String(5000) @title: 'COACH: Text English Lang Coaching Question';
+                    COCFR   : String(5000) @title: 'COCFR: Text French Lang Coaching Question';
+                    PURPS   : String(5000) @title: 'PURPS: Purpose / Coaching Intent English';
+                    PURFR   : String(5000) @title: 'PURFR: Purpose / Coaching Intent French';
+                    TYPID   : Int16        @title: 'TYPID: Information Type ID';
+                    CLMID   : Int16        @title: 'CLMID: Column Id';
+                    FLGRS   : Int16        @title: 'FLGRS: Observation Response Type Flag -> Radion Button = 1, Drop Down = 2, Text Box = 3,  Rating (Star) = 4,Combo Box = 5, Multi-Combo Box = 6 (Master ID)';
+                    LNKID   : Int16        @title: 'LNKID: Observation Link ID (Type ID of Master Table - OBS_M_RESPO)';
+                    ENTXT   : String(1000) @title: 'ENTXT: Safety Text English Lang';
+                    FRTXT   : String(1000) @title: 'FRTXT: Safety Text French Lang';
+                    CLMID_1 : Int16        @title: 'CLMID_1: Column Id';
+                    ENTXT_1 : String(1000) @title: 'ENTXT_1: Text English Lang';
+                    FRTXT_1 : String(1000) @title: 'FRTXT_1: Text French Lang';
+        }
 }

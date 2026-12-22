@@ -11,7 +11,7 @@
 <snapshotProcedures/>
 <calculationViews/>
 
-<logicalModel id="OBS_M_MASTR">
+<logicalModel id="OBS_M_MASTR" filterExpressionLanguage="SQL">
   <attributes>
     <attribute id="PKMID" order="1" displayAttribute="false" attributeHierarchyActive="false">
       <descriptions defaultDescription="Primary Key Master ID"/>
@@ -65,11 +65,20 @@
       <descriptions defaultDescription="Is Static (Yes =1/ No =0)"/>
       <keyMapping columnObjectName="OBS_M_MASTR" columnName="ISSTC"/>
     </attribute>
+  
+    <attribute id="ISDEL" order="14" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Is Deleted Flag"/>
+      <keyMapping columnObjectName="OBS_M_MASTR" columnName="ISDEL"/>
+    </attribute>
   </attributes>
   <calculatedAttributes/>
   <baseMeasures/>
   <calculatedMeasures/>
   <restrictedMeasures/>
+
+
+  <filter>&quot;ISDEL&quot;='0'</filter>
+
 </logicalModel>
 <layout>
   <shapes>

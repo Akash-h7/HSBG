@@ -11,7 +11,7 @@
 <snapshotProcedures/>
 <calculationViews/>
 
-<logicalModel id="OBS_M_RESPO">
+<logicalModel id="OBS_M_RESPO" filterExpressionLanguage="SQL">
   <attributes>
     <attribute id="PMKID" order="1" displayAttribute="false" attributeHierarchyActive="false">
       <descriptions defaultDescription="Response Primary Key"/>
@@ -49,11 +49,20 @@
       <descriptions defaultDescription="Is Active/Inactive"/>
       <keyMapping columnObjectName="OBS_M_RESPO" columnName="ISACT"/>
     </attribute>
+  
+    <attribute id="ISDEL" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Is Deleted Flag"/>
+      <keyMapping columnObjectName="OBS_M_RESPO" columnName="ISDEL"/>
+    </attribute>
   </attributes>
   <calculatedAttributes/>
   <baseMeasures/>
   <calculatedMeasures/>
   <restrictedMeasures/>
+
+
+  <filter>&quot;ISDEL&quot;='0'</filter>
+
 </logicalModel>
 <layout>
   <shapes>
